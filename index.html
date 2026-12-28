@@ -1,0 +1,3923 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="计算机底层全景" />
+  <title>从硅片到智能体 · 计算机底层全景图 (CS Full-Stack Atlas)</title>
+  <style>
+/* ==========================================================================
+   SILICON TO INTELLIGENCE — Precision CS Full-Stack Atlas
+   Aesthetic: Precision Scientific Instrument × Linear / Apple Spatial Workbench
+   ========================================================================== */
+
+:root {
+  /* Obsidian Lab (Default Dark) */
+  --bg-base: #07090e;
+  --bg-elevated: #0d111a;
+  --bg-surface: rgba(255, 255, 255, 0.035);
+  --bg-surface-hover: rgba(255, 255, 255, 0.065);
+  --bg-surface-strong: rgba(255, 255, 255, 0.09);
+  --bg-glass: rgba(13, 17, 26, 0.78);
+  --bg-code: #090c13;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #07090e;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  --accent: #10b981;
+  --accent-rgb: 16, 185, 129;
+
+  --grid-dot: rgba(255, 255, 255, 0.055);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg-base: #f5f4ef;
+  --bg-elevated: #ffffff;
+  --bg-surface: rgba(18, 22, 33, 0.032);
+  --bg-surface-hover: rgba(18, 22, 33, 0.06);
+  --bg-surface-strong: rgba(18, 22, 33, 0.09);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-code: #f0efe9;
+
+  --border-subtle: rgba(18, 22, 33, 0.09);
+  --border-medium: rgba(18, 22, 33, 0.16);
+  --border-strong: rgba(18, 22, 33, 0.28);
+
+  --text-primary: #111622;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.14);
+
+  --grid-dot: rgba(18, 22, 33, 0.075);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+}
+
+/* Precision Ambient Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(var(--accent-rgb), 0.11), transparent 44%),
+    radial-gradient(circle at 86% 84%, rgba(var(--accent-rgb), 0.07), transparent 46%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  transition: background-image 0.5s var(--ease-smooth);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* ==========================================================================
+   Top Glass Navigation Bar
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 22px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.06));
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.2);
+  transition: all 0.35s var(--ease-spring);
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.brand-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mode-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-spring);
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.mode-btn.active {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border-medium);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.cmd-trigger:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-strong);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+  background: var(--bg-surface-hover);
+}
+
+/* ==========================================================================
+   App Container & View Transitions
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 24px 22px 48px;
+}
+
+.view-panel {
+  display: none;
+  animation: viewEnter 0.42s var(--ease-spring) forwards;
+}
+
+.view-panel.active {
+  display: block;
+}
+
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(12px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   VIEW 1: Atlas Overview (10-Layer Precision Stack Blueprint)
+   ========================================================================== */
+.overview-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  padding: 4px 11px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.hero-desc {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  max-width: 680px;
+  font-size: 14.5px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.32);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.42);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-surface-hover); }
+
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.92fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Stack Blueprint Column */
+.stack-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stack-direction-pills {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.stack-direction-pills span {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.stack-tower {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+/* Vertical Signal Bus Line */
+.stack-tower::before {
+  content: "";
+  position: absolute;
+  left: 33px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #14b8a6, #10b981, #06b6d4, #3b82f6, #6366f1,
+    #a855f7, #ec4899, #ef4444, #f97316, #f59e0b
+  );
+  opacity: 0.35;
+  border-radius: 99px;
+}
+
+.layer-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px 13px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.layer-row:hover {
+  transform: translateX(6px);
+  background: var(--bg-surface-hover);
+  border-color: color-mix(in srgb, var(--layer-color) 48%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), inset 3px 0 0 var(--layer-color);
+}
+
+.layer-row.is-frontier {
+  border-color: color-mix(in srgb, var(--layer-color) 52%, transparent);
+  background: color-mix(in srgb, var(--layer-color) 8%, var(--bg-surface));
+}
+
+.layer-badge {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1.5px solid color-mix(in srgb, var(--layer-color) 55%, var(--border-subtle));
+  color: var(--layer-color);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--layer-color) 18%, transparent);
+}
+
+.layer-badge small {
+  font-size: 9px;
+  opacity: 0.72;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.layer-row-body {
+  min-width: 0;
+}
+
+.layer-row-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.layer-row-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.layer-row-en {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.layer-row-summary {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layer-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pill-accent {
+  color: var(--layer-color, var(--accent));
+  border-color: color-mix(in srgb, var(--layer-color, var(--accent)) 38%, transparent);
+  background: color-mix(in srgb, var(--layer-color, var(--accent)) 12%, transparent);
+}
+
+.pill-frontier {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.pill-done {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.11);
+}
+
+/* Right Telemetry Sidebar */
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 750;
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.notice-bar {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border-left: 3px solid var(--accent);
+  padding: 9px 12px;
+  border-radius: 0 10px 10px 0;
+  line-height: 1.55;
+}
+
+/* Latency Scale Bars */
+.scale-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.scale-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scale-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.scale-track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-surface-strong);
+  overflow: hidden;
+}
+
+.scale-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s var(--ease-spring);
+}
+
+/* ==========================================================================
+   VIEW 2: Layer Studio Workbench
+   ========================================================================== */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.layer-rail {
+  position: sticky;
+  top: 78px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rail-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 8px 10px;
+}
+
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.rail-item:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.rail-item.active {
+  background: color-mix(in srgb, var(--layer-color) 13%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--layer-color) 42%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.rail-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--layer-color) 15%, transparent);
+  color: var(--layer-color);
+}
+
+.rail-status {
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-medium);
+}
+.rail-status.practiced { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+.rail-status.feynman { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.7); }
+
+/* Studio Main Workspace */
+.studio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.studio-hero {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
+}
+
+.studio-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.studio-layer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.studio-title {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.first-principle {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.bridge-bar {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bridge-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+}
+
+.bridge-btn:hover:not(:disabled) {
+  border-color: var(--border-medium);
+  background: var(--bg-surface-hover);
+  transform: translateY(-1px);
+}
+
+.bridge-btn:disabled { opacity: 0.45; cursor: default; }
+
+.bridge-label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Interactive Lab Container */
+.lab-shell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lab-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.82); }
+}
+
+.lab-body {
+  padding: 20px;
+}
+
+/* Reusable Lab Controls */
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lab-box {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.lab-box-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+}
+
+.seg-btn {
+  padding: 5px 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.seg-btn:hover { color: var(--text-primary); }
+.seg-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.35);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.text-input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-code);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+}
+
+/* Bit Switches & Circuit Elements */
+.bit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bit-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bit-btn {
+  width: 44px;
+  height: 48px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-code);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s var(--ease-spring);
+}
+
+.bit-btn.on {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.28);
+  transform: translateY(-2px);
+}
+
+.bit-weight {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  line-height: 1.65;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.code-line {
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s;
+  display: flex;
+  gap: 10px;
+}
+
+.code-line:hover { background: var(--bg-surface-hover); }
+.code-line.hl {
+  background: rgba(var(--accent-rgb), 0.18);
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--text-primary);
+}
+
+.code-ln { color: var(--text-muted); user-select: none; min-width: 22px; }
+
+/* CPU Registers & RAM Grid */
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.reg-card {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s;
+}
+
+.reg-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.28);
+}
+
+.reg-name { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+.reg-val { font-family: var(--font-mono); font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+.ram-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ram-cell {
+  padding: 7px 4px;
+  border-radius: 8px;
+  text-align: center;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  transition: all 0.22s;
+}
+
+.ram-cell.pc { border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+.ram-cell.mem-hl { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.18); }
+
+/* Concept + Pitfalls + Feynman Section */
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.k-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.k-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.k-card p, .k-card li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.k-card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+
+/* Feynman Workbench Card */
+.feynman-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.feynman-q {
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.feynman-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-code);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.feynman-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+}
+
+.rubric-box {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-size: 13px;
+  line-height: 1.65;
+  display: none;
+}
+
+.rubric-box.open { display: block; animation: viewEnter 0.25s var(--ease-spring); }
+
+/* ==========================================================================
+   VIEW 3: Full-Stack End-to-End Trace Theater
+   ========================================================================== */
+.trace-header-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.trace-timeline {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.trace-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+.trace-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.8px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+}
+
+.trace-step-btn:hover { color: var(--text-primary); background: var(--bg-surface-hover); }
+.trace-step-btn.active {
+  background: color-mix(in srgb, var(--step-color) 15%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--step-color) 52%, transparent);
+  color: var(--text-primary);
+  font-weight: 650;
+  transform: translateX(4px);
+}
+
+.trace-stage {
+  position: sticky;
+  top: 78px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   Command Palette (Raycast / Linear Style)
+   ========================================================================== */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(3, 5, 10, 0.62);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 16px 24px;
+}
+
+.cmd-backdrop.open { display: flex; animation: fadeOnly 0.18s ease; }
+
+@keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
+
+.cmd-dialog {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: viewEnter 0.22s var(--ease-spring);
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.cmd-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cmd-item:hover, .cmd-item.selected {
+  background: var(--bg-surface-hover);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 120;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Specific Mini-Visual Helpers */
+.token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  margin: 3px;
+  border: 1px solid transparent;
+}
+
+.attn-word {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 9px;
+  margin: 4px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-code);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.attn-word.selected {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.22);
+  transform: translateY(-2px);
+}
+
+.bar-meter {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--bg-code);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.bar-meter-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.35s var(--ease-spring);
+}
+
+/* ==========================================================================
+   Responsive (iPad Portrait / Mobile & Touch Ergonomics)
+   ========================================================================== */
+button, input, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(var(--accent-rgb), 0.16);
+}
+
+@media (pointer: coarse) {
+  .btn, .mode-btn, .seg-btn, .rail-item {
+    min-height: 40px;
+  }
+  .bit-btn {
+    width: 48px;
+    height: 52px;
+  }
+  input[type="range"] {
+    height: 28px;
+  }
+}
+
+@media (max-width: 1060px) {
+  .overview-grid, .studio-layout, .trace-timeline {
+    grid-template-columns: 1fr;
+  }
+  .layer-rail {
+    position: static;
+  }
+  .rail-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 0 12px; gap: 8px; }
+  .brand-sub, .cmd-text { display: none; }
+  .mode-btn { padding: 6px 10px; font-size: 12px; }
+  .app-shell { padding: 16px 12px 40px; }
+  .lab-grid-2, .bridge-bar { grid-template-columns: 1fr; }
+  .layer-row { grid-template-columns: 46px minmax(0, 1fr); }
+  .layer-row-meta { display: none; }
+  .ram-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand-home" title="返回全景架构塔">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 12 12 17 22 12"></polyline>
+          <polyline points="2 17 12 22 22 17"></polyline>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <span>计算机底层全景图</span>
+        <span class="brand-sub">Silicon to Intelligence · L01–L10</span>
+      </div>
+    </div>
+
+    <nav class="mode-switcher" aria-label="视图切换">
+      <button class="mode-btn active" data-view="overview">🗺️ 全景塔</button>
+      <button class="mode-btn" data-view="studio">🔬 分层实验台</button>
+      <button class="mode-btn" data-view="trace">⚡ 10层穿越剧场</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="cmd-trigger" id="cmd-open" title="快速跳转任意层级或概念">
+        <span>🔍</span>
+        <span class="cmd-text">快速跳转</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" title="切换深色 / 浅色主题">☀️</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="view-overview" class="view-panel active"></section>
+    <section id="view-studio" class="view-panel"></section>
+    <section id="view-trace" class="view-panel"></section>
+  </main>
+
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转指令面板">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span>⌘</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="输入层级、关键词（如：数据库、加法器、PATH、量化、Attention）…" autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+// === data.js ===
+/* ==========================================================================
+   10-Layer Full-Stack CS Knowledge Data & End-to-End Trace Script
+   Tailored to the user's Feynman CS Curriculum (L1 Silicon -> L10 AI Tools)
+   ========================================================================== */
+
+window.CS_ATLAS_DATA = {
+  layers: [
+    {
+      id: 1,
+      code: "L01",
+      short: "晶体管",
+      name: "晶体管与物理开关",
+      en: "Transistors & Voltage",
+      color: "#f59e0b",
+      rgb: "245, 158, 11",
+      historyNote: "历史已学（复习巩固）",
+      isFrontier: false,
+      latency: "0.3 ns",
+      latencyHuman: "0.3 秒（基准）",
+      latencyPct: 8,
+      labTitle: "MOSFET 场效应管 & CMOS 反相器开关台",
+      summary: "用栅极电压控制硅沟道导通与截止，把连续不稳定的物理电信号「整形」成抗干扰的 0 和 1。",
+      firstPrinciple: "计算机底层没有「数字」，只有电压高低。晶体管就是一个由电信号控制的超高速微观水龙头（每秒开关数十亿次），并且通过「高/低电平阈值」容忍噪声，让数字世界从模拟物理中诞生。",
+      below: null,
+      above: { id: 2, text: "提供稳定的高/低电平（1 与 0），支撑二进制编码" },
+      intuition: "把 MOSFET 想象成一个没有机械磨损的电磁阀门：栅极（Gate）像控制手柄，只要加上足够高的电压，就能在源极（Source）和漏极（Drain）之间吸出一条电子通道让电流通过。",
+      mechanism: "现代芯片采用 CMOS（互补金属氧化物半导体）：把 P-MOS（低电平通）和 N-MOS（高电平通）上下串联。稳态时总有一端关闭，几乎不耗静态电流，只在 0↔1 翻转瞬间耗电——这就是为什么 CPU 频率越高越发热。",
+      pitfalls: [
+        "误以为 1 必须严格等于 5.00V：实际上只要高于高电平阈值（如 >3.0V）就被识别为 1，低于低电平阈值（如 <1.5V）就是 0，中间留出抗噪缓冲带。",
+        "误以为晶体管里存着数字：它只是开关状态，断电后普通逻辑晶体管不记忆数据。"
+      ],
+      feynmanQuestions: [
+        "为什么真实电路里电压总有微小波动，但计算机却几乎不会把 0 认成 1？",
+        "为什么 CPU 算力越强（主频越高、晶体管越多）发热量越大？"
+      ],
+      feynmanRubric: "要点：① 数字电路规定了高低电平区间与禁区（噪声容限），轻微干扰会被逻辑门重新整形回标准电平；② CMOS 每次 0/1 翻转都要对寄生电容充放电，频率越高、翻转越密，动态功耗 P ∝ C·V²·f 越大，全部变成热能。",
+      horizon: {
+        tag: "芯片演进 · 算力底座",
+        title: "从 3nm GAAFET 到 AI 时代的「能耗墙」",
+        body: "传统摩尔定律（晶体管越缩越小）已逼近原子物理极限（硅原子直径约 0.2nm）。如今 AI 芯片的突破不再只靠缩小晶体管，而是靠先进封装（如 CoWoS 把计算芯粒与高带宽显存 HBM 紧贴拼装）以及前沿的「存算一体 / 光计算」探索——理解物理开关的功耗瓶颈，你就懂了为什么全球科技巨头都在抢电和自研 AI 芯片。"
+      }
+    },
+    {
+      id: 2,
+      code: "L02",
+      short: "二进制",
+      name: "二进制与万物编码",
+      en: "Binary & Encoding",
+      color: "#f97316",
+      rgb: "249, 115, 22",
+      historyNote: "历史已过费曼检查",
+      isFrontier: false,
+      latency: "1 ns",
+      latencyHuman: "1 秒",
+      latencyPct: 14,
+      labTitle: "8-bit 万物解码透视仪（同一串比特的 4 种化身）",
+      summary: "同一串 01 比特本身没有含义：按整数读是 13，按编码读是字符，按像素读是颜色——含义取决于解释规则。",
+      firstPrinciple: "万物皆可离散化为二进制（文字→Unicode/UTF-8，图像→RGB 像素矩阵，音频→PCM 采样序列）。比特本身是盲的，必须搭配「格式协议/类型定义」才知道它代表什么。",
+      below: { id: 1, text: "依赖晶体管提供可靠的双稳态（0 与 1）" },
+      above: { id: 3, text: "把数字与状态送入逻辑门电路执行布尔运算与加法" },
+      intuition: "同样一串数字「01000001」，在成绩单里它是 65 分，在 ASCII 密码本里它是字母 'A'，在灰度图里它是一个偏暗的像素点。没有密码本（类型/编码），比特只是无意义的开关。",
+      mechanism: "位权展开让二进制能表示任意整数（例如 13 = 8 + 4 + 0 + 1 = 1101₂）；负数用「补码」统一加减法电路；文本用 UTF-8 变长编码兼容 ASCII 与中文；医学影像（DICOM）本质是带元数据的 12–16 bit 灰度矩阵。",
+      pitfalls: [
+        "中文乱码不是文件坏了，而是「写入时用的编码表（如 UTF-8）」和「读取时用的编码表（如 GBK）」不匹配。",
+        "浮点数（如 0.1 + 0.2 ≠ 0.3）是因为二进制无法有限位精确表示 1/10，就像十进制写不尽 1/3。"
+      ],
+      feynmanQuestions: [
+        "为什么说「同一串二进制 01000001 既可以是 65 也可以是字母 A」？到底是谁决定它是什么？",
+        "医学 CT 图像（DICOM）在硬盘里本质上是怎么存成 0 和 1 的？"
+      ],
+      feynmanRubric: "要点：① 比特本身不带语义，由程序的数据类型、文件头/协议规范（解释规则）决定如何解读；② CT 图像先在空间上划分为二维/三维体素网格，再把每个体素的 X 射线衰减值（HU 值）量化为固定位宽的二进制整数存储。",
+      horizon: {
+        tag: "医学影像 & 大模型量化",
+        title: "DICOM 12-bit 灰阶 & 大模型 BF16 / INT4 量化",
+        body: "① 普通照片每通道只有 8 bit（256 级灰阶），但医院 CT（DICOM）用 12–16 bit 记录数千级 HU 衰减值，才能分辨骨骼与软组织的微小病变（窗宽/窗位本质是把 12 bit 映射到 8 bit 屏幕）。② 大模型「量化」就是把每个权重从 32-bit 浮点压缩到 BF16 甚至 INT4（4 bit），精度几乎不掉，显存直接省 4–8 倍——让你未来在单张消费级显卡上也能跑医学大模型。"
+      }
+    },
+    {
+      id: 3,
+      code: "L03",
+      short: "逻辑门",
+      name: "逻辑门与加法器电路",
+      en: "Logic Gates & Adders",
+      color: "#ef4444",
+      rgb: "239, 68, 68",
+      historyNote: "历史已巩固加法器",
+      isFrontier: false,
+      latency: "2 ns",
+      latencyHuman: "2 秒",
+      latencyPct: 20,
+      labTitle: "半加器 / 全加器 & 4-bit 行波进位加法器电路台",
+      summary: "几个晶体管拼出 AND / OR / XOR / NOT，再用 XOR 算本位、AND 算进位，电路居然就能做算术运算。",
+      firstPrinciple: "算术不是「背口诀」，而是布尔逻辑的组合：1 位加法中，和 S = A ⊕ B（异或），进位 C = A · B（与）。把 4 个、64 个全加器级联，硬件就拥有了计算能力。",
+      below: { id: 2, text: "接收二进制位流作为逻辑门的高/低电平输入" },
+      above: { id: 4, text: "组合成 ALU（算术逻辑单元）与触发器（寄存器）构成 CPU" },
+      intuition: "半加器就像小学竖式加法里只算个位：1+1 写 0（XOR）进 1（AND）；而全加器多了一根线，负责把右边传过来的「低位进位」一起加进来。",
+      mechanism: "4-bit 行波进位加法器将第 i 位的进位输出 Cout 连到第 i+1 位的 Cin。减法通过「加补码（按位取反 + 1）」复用同一套加法器；乘法则是移位与累加；触发器（Flip-Flop）用反馈回路让电路能「锁存」1 bit 状态。",
+      pitfalls: [
+        "半加器不能直接拼多位数加法，因为它没有 Cin 输入端，接不住低位传来的进位，必须用全加器（两个半加器 + 一个 OR 门）。",
+        "行波进位存在传播延迟（Carry Propagation Delay），现代 CPU 会用超前进位加法器加速。"
+      ],
+      feynmanQuestions: [
+        "半加器为什么用 XOR 算本位和、用 AND 算进位？升级成全加器需要多处理什么？",
+        "既然硬件只有加法器，为什么 4-bit 无符号数 15 + 1 会变成 0？"
+      ],
+      feynmanRubric: "要点：① 只有 0+1 和 1+0 本位是 1（正好是 XOR），只有 1+1 产生进位（正好是 AND）；全加器额外接收低位进位 Cin；② 4-bit 只能表示 0–15，15+1=10000₂，最高位溢出被丢弃（触发 Overflow 标志），低 4 位归零。",
+      horizon: {
+        tag: "AI 硬件核心 · 脉动阵列",
+        title: "从 4-bit 加法器到 Tensor Core 与 TPU 脉动阵列",
+        body: "神经网络训练 90% 以上都在做矩阵乘法（本质是海量「乘加操作 MAC：a×b + c」）。Google TPU 和 NVIDIA Tensor Core 的硬件秘密，就是把成千上万个乘法器与加法器排成 2D 网格（脉动阵列），让数据像心跳血液一样流过阵列，一个时钟周期同时算出几千次乘加——你手里点亮的加法器，正是大模型算力核爆的最小积木。"
+      }
+    },
+    {
+      id: 4,
+      code: "L04",
+      short: "CPU与存储",
+      name: "CPU、寄存器与存储层级",
+      en: "CPU, Registers & Memory Hierarchy",
+      color: "#ec4899",
+      rgb: "236, 72, 153",
+      historyNote: "历史已过费曼检查",
+      isFrontier: false,
+      latency: "1–100 ns",
+      latencyHuman: "1 秒 ~ 1.7 分钟",
+      latencyPct: 30,
+      labTitle: "单步执行迷你 CPU（Fetch-Decode-Execute）& 存储速度望远镜",
+      summary: "CPU 永不停歇地重复「取指 → 译码 → 执行」三拍循环；寄存器是手心，RAM 是书桌，SSD 是书架。",
+      firstPrinciple: "冯·诺依曼架构的核心秘密：指令和数据都以二进制形式存在内存（RAM）里。CPU 靠程序计数器（PC）指向下一条指令，搬进指令寄存器（IR）译码，再驱动 ALU 对寄存器里的数据做运算。",
+      below: { id: 3, text: "由数亿个逻辑门构成 ALU、控制单元、寄存器与时钟同步电路" },
+      above: { id: 5, text: "暴露机器指令集（ISA），成为一切编程语言最终执行的终点" },
+      intuition: "做饭时：寄存器是厨师手里正拿着的勺子和盐（最快、容量极小），L1/L2 缓存是灶台边的小料盒，RAM 是整个厨房操作台（断电清空），SSD 硬盘是客厅储藏室（大容量、断电保留、但拿取慢得多）。",
+      mechanism: "每个时钟周期推进微操作：① Fetch：按 PC 地址从 RAM 读指令到 IR，PC+1；② Decode：控制单元解析操作码与操作数；③ Execute：ALU 算结果写回寄存器或内存，必要时跳转 PC（实现 if 与循环）。",
+      pitfalls: [
+        "内存（RAM）大不等于存储空间（SSD）大：RAM 决定同时能摊开跑多少程序，SSD 决定关机后能存多少资料。",
+        "CPU 不能直接对硬盘里的数据做加法，必须先经操作系统加载进 RAM，再搬进 Cache 和寄存器。"
+      ],
+      feynmanQuestions: [
+        "程序计数器（PC）、指令寄存器（IR）和 ALU 在执行一条加法指令时各自干了什么？",
+        "既然寄存器这么快，为什么不干脆把整台电脑 1TB 都做成寄存器？"
+      ],
+      feynmanRubric: "要点：① PC 记录下一条指令地址，取指后指令进 IR 供译码，ALU 负责实际算术/逻辑计算；② 寄存器由多晶体管触发器构成，造价极贵、面积大且离核心越远电信号延迟越大，因此必须用「金字塔存储层级」平衡速度、容量与成本。",
+      horizon: {
+        tag: "GPU 架构 & FlashAttention",
+        title: "为什么大模型推理卡在「显存墙」？",
+        body: "CPU 像少数几位全能教授（大缓存、强分支预测，擅长复杂逻辑）；GPU 像上万名同时算同一道题的小学生（海量简单 ALU，专攻并行矩阵）。但真正的瓶颈往往不是算得慢，而是从显存（HBM）搬数据到片上 SRAM 太慢！顶会明星算法 FlashAttention 的核心突破，竟然不是改数学公式，而是把计算切块塞进超快片上缓存，大幅减少显存读写——懂存储层级，就能读懂顶级系统论文。"
+      }
+    },
+    {
+      id: 5,
+      code: "L05",
+      short: "语言与运行",
+      name: "编程语言、编译器与解释器",
+      en: "Languages, Compilers & Interpreters",
+      color: "#a855f7",
+      rgb: "168, 85, 247",
+      historyNote: "历史已过费曼检查",
+      isFrontier: false,
+      latency: "µs 级",
+      latencyHuman: "数分钟 ~ 数小时",
+      latencyPct: 40,
+      labTitle: "Python → 字节码 → 机器指令 三层代码显微镜",
+      summary: "CPU 根本看不懂 Python 源码，它只认规定格式的机器码；编译器提前翻译，解释器边跑边翻译。",
+      firstPrinciple: "高级语言是写给人看的抽象。所有代码最终都必须跨越翻译层——要么编译成原生机器指令（C/Rust），要么由解释器（CPython）转成字节码再驱动底层 C 编写的机器指令循环。",
+      below: { id: 4, text: "最终落成 CPU 可直接取指执行的二进制机器指令与内存数值" },
+      above: { id: 6, text: "提供变量、函数、对象与控制流，让开发者表达数据结构与算法" },
+      intuition: "编译器像「提前整本翻译出版」：发书慢一步，但读者（CPU）拿起来飞快直读；解释器像「现场同声传译」：写完立刻能说（开发爽），但每句都要经过翻译官中转，循环一百万次就明显变慢。",
+      mechanism: "运行 `python app.py` 时，CPython 先做词法/语法分析生成 AST，再编译成 `.pyc` 字节码，由虚拟机主循环逐条分发执行。这也是为什么 PyTorch/NumPy 把核心矩阵运算用 C++/CUDA 写好，Python 只负责「发号施令」。",
+      pitfalls: [
+        "澄清常见误解：CPU 并非「不能处理数字」，而是不能直接理解 Python 源码文本语法；一旦翻译为机器码与规定格式的二进制数值，CPU 处理极快。",
+        "Python 在 AI 领域慢不耽误训练大模型，因为真正重计算的矩阵乘法全在底层 C++/CUDA 核函数里跑。"
+      ],
+      feynmanQuestions: [
+        "运行一段 Python 代码时，CPU 真正执行的是你写的 `.py` 文本吗？中间发生了什么？",
+        "既然 Python 比 C++ 慢几十倍，为什么医学 AI 和深度学习几乎清一色用 Python？"
+      ],
+      feynmanRubric: "要点：① CPU 不认识 `.py` 字符，运行的是 CPython 解释器自身的机器码，由它读取字节码并调用底层操作；② Python 作为「胶水/调度层」开发效率极高，而耗时 99% 的张量运算实际由底层编译好的 C++/CUDA 库在 CPU/GPU 上全速执行。",
+      horizon: {
+        tag: "AI 编译器 · PyTorch 2.x & Triton",
+        title: "Python 写壳、AI 编译器熔合算子提速",
+        body: "未来做科研写 PyTorch 时你会遇到 `torch.compile()` 和 OpenAI Triton：它们会在运行时把多行 Python 神经网络计算图「即时编译（JIT）」并融合成一段极致的 GPU 核函数，避免每步把中间张量来回写显存。既享受 Python 的科研迭代速度，又逼近手写 CUDA C++ 的极致性能。"
+      }
+    },
+    {
+      id: 6,
+      code: "L06",
+      short: "算法与结构",
+      name: "数据结构与算法",
+      en: "Data Structures & Algorithms",
+      color: "#6366f1",
+      rgb: "99, 102, 241",
+      historyNote: "历史已过费曼检查",
+      isFrontier: false,
+      latency: "O(1) vs O(n)",
+      latencyHuman: "瞬间 vs 数天",
+      latencyPct: 50,
+      labTitle: "二分查找竞速 & 哈希表碰撞（链地址 / 开放寻址）沙盒",
+      summary: "内存是一条线性的格子街；数据结构决定怎么摆放数据，算法决定怎么少跑冤枉路。",
+      firstPrinciple: "硬件算力有限，而数据规模会爆炸。数组靠连续内存换来 O(1) 随机访问，链表靠指针换来灵活插入，哈希表靠映射函数直达桶位，树和二分靠每次砍半把百万次查询压到 20 次。",
+      below: { id: 5, text: "用编程语言组织内存布局（连续块 vs 指针节点）与控制流" },
+      above: { id: 7, text: "支撑操作系统的调度队列、页表、文件系统索引与数据库 B+ 树" },
+      intuition: "找一本书：无序堆在地上只能一本本翻 O(n)；按编号排好放进书架就能每次翻中间砍一半 O(log n)；如果贴上直达门牌号公式（哈希），一步到位 O(1)——撞门牌了就挂个小链表或顺延找下一个空位。",
+      mechanism: "二分查找必须同时满足「有序」与「支持 O(1) 随机访问」（所以链表不适合二分）。哈希冲突两大经典解法：① 链地址法（每个桶挂链表）；② 开放寻址法（冲突时按探测序列往后找空槽）。",
+      pitfalls: [
+        "数组中间插入慢，是因为后面所有元素都要在连续内存里整体后移一格。",
+        "哈希表不是永远 O(1)：如果哈希函数设计太差导致全部撞进同一个桶，会退化成 O(n) 链表扫描。"
+      ],
+      feynmanQuestions: [
+        "为什么有序链表不能用二分查找达到 O(log n)？",
+        "哈希表遇到两个不同键算出同一个桶位时，「链地址法」和「开放寻址法」分别怎么处理？"
+      ],
+      feynmanRubric: "要点：① 链表不支持 O(1) 按下标随机跳转中点，每次找中点都要从头走指针；② 链地址法在同桶内挂接链表存放冲突元素；开放寻址法直接在数组内按线性/二次探测寻找下一个空槽位。",
+      horizon: {
+        tag: "AI 检索与加速 · HNSW & KV Cache",
+        title: "现代 RAG 向量检索与大模型 KV Cache 的算法本质",
+        body: "① 你的 Hindsight 记忆库或医学 RAG 如何在百万条文本里毫秒找最相似语义？靠的不是逐条算余弦相似度 O(n)，而是「分层可导航小世界图（HNSW）」——就像高维空间里的跳表+高速路网。② 大模型对话越长越不卡，靠的是 KV Cache：把已算过的历史 Key/Value 缓存下来，用空间换时间，避免每生成一个新词都重算整段历史。"
+      }
+    },
+    {
+      id: 7,
+      code: "L07",
+      short: "操作系统",
+      name: "操作系统（进程、内存与终端）",
+      en: "Operating System",
+      color: "#3b82f6",
+      rgb: "59, 130, 246",
+      historyNote: "历史已过（含 PATH 纠偏）",
+      isFrontier: false,
+      latency: "1–10 ms 切换",
+      latencyHuman: "1 个月",
+      latencyPct: 62,
+      labTitle: "单核时间片并发 + 虚拟内存隔离 + PATH 命令排错终端",
+      summary: "操作系统是大管家：把有限的 CPU 和 RAM 虚拟化并隔离，让每个程序都以为自己独占整台电脑。",
+      firstPrinciple: "OS 干三件大事：① 并发调度（时间片轮转，让单核也能“同时”跑多程序）；② 虚拟内存隔离（MMU 页表映射，防止程序互相踩坏内存）；③ 抽象硬件与文件权限（文件系统、终端、环境变量 PATH）。",
+      below: { id: 6, text: "用队列、红黑树、页表等数据结构高效管理成百上千个进程与文件" },
+      above: { id: 8, text: "提供 Socket 系统调用与进程隔离，让网络程序安全收发数据" },
+      intuition: "单核并发像一位手速极快的象棋大师同时下 30 盘车轮战：每人只给几毫秒（时间片），切换快到人类感觉 30 盘在同时进行。而 `PATH` 就像通讯录里的“常用文件夹名单”——你敲 `python` 时，终端只按目录列表去找 `python.exe`。",
+      mechanism: "每个进程拥有独立的虚拟地址空间（如都从 0x1000 开始），MMU 查页表翻译成互不重叠的物理 RAM 帧；越界访问立即触发硬件异常，由 OS 杀死进程（SegFault）。终端执行命令时依次拼接 `PATH` 中的目录与命令名。",
+      pitfalls: [
+        "【你已攻克的坑】配置环境变量 `PATH` 时，必须填可执行文件所在的「目录路径」（如 `C:\\Python312\\`），绝不能把 `python.exe` 文件本身填进去！",
+        "多进程崩溃通常不会拖死整台电脑，正是靠虚拟地址空间隔离与用户态/内核态权限边界。"
+      ],
+      feynmanQuestions: [
+        "单核 CPU 同一瞬间只能执行一条指令，为什么你可以一边听歌一边跑 Python？",
+        "为什么在 Windows 里把 `C:\\Python312\\python.exe` 加进 PATH 会找不到命令，而改成 `C:\\Python312\\` 就行了？"
+      ],
+      feynmanRubric: "要点：① OS 通过时钟中断高频切换进程（时间片轮转，保存/恢复寄存器上下文），人眼感知为同时运行；② Shell 解析裸命令名时，会把 PATH 里的每一项当作「文件夹」去拼接 `<目录>\\python.exe`，填文件本身会拼出非法路径。",
+      horizon: {
+        tag: "科研工程必备 · Linux / Docker / Conda",
+        title: "为什么进实验室第一课往往是配 Linux 与环境隔离？",
+        body: "科研服务器几乎全是 Linux，多人共用多张 GPU。你学会了「进程隔离与环境变量 PATH」，以后接触虚拟环境（venv/conda/uv）和 Docker 容器就会瞬间通透：容器本质上是利用 Linux 内核的 Namespace（视图隔离）和 Cgroups（算力限额），把整套 Python + CUDA + 依赖打包成可复现的集装箱，彻底告别「我电脑上能跑、复现论文就报错」。"
+      }
+    },
+    {
+      id: 8,
+      code: "L08",
+      short: "计算机网络",
+      name: "计算机网络（DNS、TCP 与 HTTP）",
+      en: "Computer Networking",
+      color: "#06b6d4",
+      rgb: "6, 182, 212",
+      historyNote: "历史已过（含 TCP/HTTP 区分）",
+      isFrontier: false,
+      latency: "20–120 ms",
+      latencyHuman: "半年 ~ 3 年",
+      latencyPct: 76,
+      labTitle: "URL 拆解 + TCP 丢包重传 + HTTP 报文解剖台",
+      summary: "DNS 找门牌（IP），端口找房间（进程），TCP 保证快递不丢不乱，HTTP 规定信纸上怎么写请求与回复。",
+      firstPrinciple: "网络分层是「信封套信封」的艺术：传输层 TCP 只管把字节流可靠、按序送到目标 IP+端口；但光送到不够，应用层 HTTP/HTTPS 必须规定请求方法、路径、状态码和内容格式，双方才能听懂彼此。",
+      below: { id: 7, text: "通过操作系统内核的 TCP/IP 协议栈与网卡驱动收发数据帧" },
+      above: { id: 9, text: "承载客户端、后端 API 与远程云数据库/Hindsight MCP 之间的远程通信" },
+      intuition: "寄一份跨城合同：DNS 查收件人街道地址（IP）；端口号（如 `localhost:3000`）是具体几楼几号房；TCP 是带签收回执的顺丰挂号件（丢了一页自动重寄）；HTTP 则是信纸里写明的「抬头、正文格式、回执编号 200/404」。",
+      mechanism: "访问 `https://api.example.com/cases`：① DNS 解析出 IP；② TCP 三次握手建立可靠连接；③ TLS 加密握手（HTTPS）；④ 发送 HTTP 请求报文（GET/POST + Headers + JSON Body）；⑤ 服务端返回状态码与响应体。",
+      pitfalls: [
+        "【核心区分】TCP 负责「可靠传输字节流」，不关心内容是什么；HTTP 负责「语义规则」（谁请求、要什么资源、成功还是 404）。",
+        "`localhost:3000` 里的 `localhost` 指向本机回环地址 `127.0.0.1`（不走出网卡），`3000` 用来区分本机上监听的哪一个服务进程。"
+      ],
+      feynmanQuestions: [
+        "既然 TCP 已经保证了数据可靠送达，为什么还需要 HTTP 协议？",
+        "开发时常见 `http://localhost:3000/api/health`，请拆解每一段分别在网络里起什么作用？"
+      ],
+      feynmanRubric: "要点：① TCP 只解决“字节不丢不乱送到”，不定义业务请求与响应的结构；HTTP 规定了方法、URL、请求头、状态码与报文边界；② `http` 是应用协议，`localhost` 解析为本机 `127.0.0.1`，`3000` 是本机服务端口号，`/api/health` 是服务端路由路径。",
+      horizon: {
+        tag: "流式 AI、MCP 与医院隐私网络",
+        title: "打字机流式响应 (SSE) & 医疗联邦学习",
+        body: "① 为什么大模型回答是逐字蹦出来的？它通过 HTTP 的 SSE（Server-Sent Events）长连接，每算出一个 Token 就推一段数据，不必苦等整段写完。② 你用的 MCP（Model Context Protocol）本质是 AI 工具间的标准化通信协议。③ 在真实医院科研中，患者数据严禁出院网——「联邦学习（Federated Learning）」只通过加密网络交换模型梯度更新，原始病历留在本地，这是医学 AI 落地的关键路径。"
+      }
+    },
+    {
+      id: 9,
+      code: "L09",
+      short: "数据库",
+      name: "数据库（索引、查询与事务）",
+      en: "Databases & ACID",
+      color: "#10b981",
+      rgb: "16, 185, 129",
+      historyNote: "当前推进焦点 ✨",
+      isFrontier: true,
+      latency: "0.5–15 ms",
+      latencyHuman: "2 周 ~ 5 个月",
+      latencyPct: 86,
+      labTitle: "B+ 树百万行索引竞速 & ACID 断电回滚沙盒",
+      summary: "为什么重要数据不用 Excel/TXT 裸存？数据库用 B+ 树实现毫秒检索，用 WAL 日志与 ACID 事务保证断电也不丢不错。",
+      firstPrinciple: "数据库解决三大痛点：① 极大数据的极速检索（B+ 树索引把百万行全表扫描压到 3 次磁盘 I/O）；② 并发写入不打架（锁 / MVCC）；③ 故障崩溃不留半截烂账（ACID 事务 + 预写日志 WAL）。",
+      below: { id: 8, text: "既可本地文件落盘，也可通过网络协议（PostgreSQL/Supabase）供多端并发访问" },
+      above: { id: 10, text: "为 AI 系统提供结构化病例库（Task 01）、记忆库与向量检索底座" },
+      intuition: "用 TXT 找 100 万条病例像从第 1 页翻到第 100 万页；B+ 树索引像厚词典的「部首目录→拼音页→正文页」，翻 3 次精准命中。而 ACID 事务像转账公证：要么「A 扣钱 + B 加钱」全成功，要么中途断电后全部撤回（Rollback），绝不凭空蒸发。",
+      mechanism: "写入前数据库先把操作记进顺序追加的 WAL（Write-Ahead Log）日志，再改数据页。如果事务执行到一半突然断电，重启时数据库扫描 WAL：未提交（Uncommitted）的半截操作自动回滚，已提交的则重放恢复。",
+      pitfalls: [
+        "索引不是越多越好：每个索引都要占硬盘空间，而且每次 INSERT/UPDATE 都要同步维护所有索引树，会拖慢写入。",
+        "你的大创 Task 01（骨创伤病例库用 PostgreSQL/Supabase）正是因为 Excel 无法保证并发一致、外键约束与时点历史安全查询。"
+      ],
+      feynmanQuestions: [
+        "同样查一条病例，为什么有 B+ 树索引只需要 3–4 次磁盘读取，而无索引要扫完整张表？",
+        "如果一个包含两步更新的事务在第一步完成后突然断电，数据库重启后是如何避免数据处于“写了一半”的错乱状态的？"
+      ],
+      feynmanRubric: "要点：① B+ 树是多路平衡查找树，每个节点可存数百个键指针，3 层树就能覆盖千万级记录，定位只需按树高 3–4 次 I/O；② 依靠事务原子性（Atomicity）与预写日志 WAL，未见 COMMIT 标记的半截写入会在恢复阶段自动回滚（Rollback）。",
+      horizon: {
+        tag: "大创实战直通 · pgvector 与临床数据治理",
+        title: "一张表同时管「结构化病历 + 语义向量 + 审计追踪」",
+        body: "你大创 Task 01 选的 PostgreSQL/Supabase 正是当下 AI 工程的黄金底座：配合 `pgvector` 插件，它能在同一个 ACID 事务里既管严格的临床结构化字段（年龄、骨折分型、手术时点），又做病历文本的语义向量检索；加上时点历史表（Temporal Audit）和脱敏权限隔离，这正是把「玩具 Demo」变成「可信医疗系统」的分水岭。"
+      }
+    },
+    {
+      id: 10,
+      code: "L10",
+      short: "AI 与工具",
+      name: "AI 大模型与 Agent 工具链",
+      en: "LLMs, Attention & Agent Tools",
+      color: "#14b8a6",
+      rgb: "20, 184, 166",
+      historyNote: "终局闭环（医学 AI 方向）",
+      isFrontier: false,
+      latency: "30–500 ms/tok",
+      latencyHuman: "1 年 ~ 15 年",
+      latencyPct: 100,
+      labTitle: "Tokenizer → Self-Attention → Temperature 采样 → Agent 工具调用闭环",
+      summary: "AI 不是黑盒魔法：文本先切 Token 变向量，靠 Attention 矩阵乘法预测下一个词，再靠协议化的 JSON 调用外部工具落地。",
+      firstPrinciple: "大模型本体本质是一个在 GPU 上运行海量矩阵乘法的条件概率函数 P(next_token | context)。而「AI Agent / 工具调用（如 MCP）」的秘密，是让模型按约定输出结构化 JSON，由外部宿主程序去跑真实代码、查数据库，再把结果塞回上下文。",
+      below: { id: 9, text: "站在全栈最顶层：GPU 矩阵算力 + 网络 API + 数据库/记忆库共同驱动" },
+      above: null,
+      intuition: "LLM 像读过全人类图书馆的超级大脑，但它自己「没有手」；给它配一套标准化工具说明书（Schema / MCP），它想查病例时就吐出一张工单 JSON，宿主程序替它去敲键盘、查数据库，再把化验单递回给大脑继续思考。",
+      mechanism: "推理四步：① Tokenizer 切词成整数 ID；② Embedding 查表映射为高维向量；③ 多层 Transformer 用 Self-Attention 计算词与词的关联权重 + 前馈网络（海量浮点矩阵乘，最终仍是底层晶体管与二进制）；④ Softmax + Temperature 采样输出下一个 Token。",
+      pitfalls: [
+        "模型“产生幻觉”不是故意撒谎，而是它在概率分布上续写了最像真话的 Token；接入真实数据库检索（RAG/MCP）正是为了用外部事实锚定输出。",
+        "Temperature = 0 更稳重确定（适合代码/医学提取），调高则压平概率分布、增加随机创意。"
+      ],
+      feynmanQuestions: [
+        "为什么说大模型本身「没有手」，AI 助手究竟是如何真正去查数据库或改文件的？",
+        "调低和调高 Temperature（温度）参数，在数学上如何改变下一个 Token 的采样行为？"
+      ],
+      feynmanRubric: "要点：① LLM 只输出文本/Token；Agent 宿主程序把工具 Schema 放进提示词，拦截模型生成的结构化工具调用（JSON），在真实 OS/网络/数据库中执行，再把结果回填给模型；② Softmax(logits / T)：T 越小分布越尖锐、偏向最高概率词；T 越大分布越平坦、低概率词更容易被抽中。",
+      horizon: {
+        tag: "你的核心赛道 · 医学多模态 & 可验证评测",
+        title: "医学 AI 真正的护城河：数据、工作流与评测（Evals）",
+        body: "当基础大模型越来越强且逐渐开源普及，医学 AI 科研的真正含金量正转向三件事：① **多模态融合**（把 CT/MRI 影像视觉编码器与临床大语言模型对齐）；② **多智能体安全协作**（如你大创的围手术期多智能体：分诊、核查、人工接手红线）；③ **严格评测基准（Evals）**——像你大创规划的三组对照实验（单一 LLM vs 无共享上下文 vs 完整系统），用可复现的统计指标证明真实临床增益。"
+      }
+    }
+  ],
+
+  /* End-to-End 10-Layer Trace Story */
+  traceSteps: [
+    {
+      step: 1,
+      dir: "DOWN",
+      layerId: 10,
+      title: "意图理解与生成工具调用 JSON",
+      actor: "AI 模型 & Agent 宿主",
+      summary: "你输入「查一下患者 P042 的术前影像记录」。文本切分为 Token，经过 Transformer Attention 计算后，模型判断需要查库，输出结构化 JSON 工具调用。",
+      payload: `{\n  "tool": "query_patient_case",\n  "arguments": { "patient_id": "P042", "stage": "pre_op" }\n}`,
+      highlight: "LLM 并没有直接连数据库，而是输出了一份「标准工单」。"
+    },
+    {
+      step: 2,
+      dir: "DOWN",
+      layerId: 9,
+      title: "SQL 编译与 B+ 树索引定位",
+      actor: "PostgreSQL / Supabase 引擎",
+      summary: "后端把工具参数安全绑定成参数化 SQL。数据库引擎走 patient_id 的 B+ 树索引，3 次跳转定位到数据页，并在事务快照下读取一致记录。",
+      payload: `SELECT case_id, fracture_site, dicom_uri\nFROM patient_cases\nWHERE patient_id = $1 AND stage = $2;\n-- Index Scan (3 I/Os, 0.8 ms)`,
+      highlight: "参数化查询防注入，B+ 树避免全表扫描。"
+    },
+    {
+      step: 3,
+      dir: "DOWN",
+      layerId: 8,
+      title: "DNS 解析 → TLS 加密 → TCP 分包发送",
+      actor: "网络协议栈",
+      summary: "宿主程序发起 HTTPS 请求：DNS 把云端域名解析为 IP，TCP 三次握手后把 HTTP/JSON 报文切段编号、经 TLS 加密通过路由器发往目标服务器 443 端口。",
+      payload: `POST /rest/v1/rpc/query_case HTTP/2\nHost: db.med-atlas.cloud:443\nContent-Type: application/json\n[TLS 1.3 Encrypted → TCP Seq=1042 Len=186]`,
+      highlight: "TCP 保可靠送达，TLS 保隐私安全，HTTP 定业务格式。"
+    },
+    {
+      step: 4,
+      dir: "DOWN",
+      layerId: 7,
+      title: "系统调用、虚拟内存与进程调度",
+      actor: "操作系统内核 (OS Kernel)",
+      summary: "用户态程序调用 socket write() 陷入内核态；OS 查页表从进程虚拟内存拷贝缓冲区到网卡队列，并把当前等待网络返回的进程挂起，把 CPU 时间片让给别的程序。",
+      payload: `SYSCALL sys_sendto(fd=7, buf=0x7f8a1000, len=186)\nMMU: VA 0x7f8a1000 -> PA 0x04a2b000\nScheduler: Process(Agent) -> SLEEPING`,
+      highlight: "等待网络的 30 毫秒里，CPU 绝不干等，立刻去服务其他任务。"
+    },
+    {
+      step: 5,
+      dir: "DOWN",
+      layerId: 6,
+      title: "底层哈希表与树结构的内存检索",
+      actor: "数据结构与算法",
+      summary: "无论是路由器查转发表、OS 查文件描述符表，还是数据库缓存池（Buffer Pool）查数据页，底层都在运行 O(1) 哈希查找与 O(log n) 平衡树检索。",
+      payload: `buffer_page = hash_table.get(hash(page_id) % 4096)\nif hit: O(1) RAM return\nelse: B+Tree traverse -> O(log N) disk fetch`,
+      highlight: "算法效率决定了高并发下系统是 1 毫秒还是卡死 10 秒。"
+    },
+    {
+      step: 6,
+      dir: "DOWN",
+      layerId: 5,
+      title: "高级代码译为字节码与机器指令",
+      actor: "编译器 / Python 运行时",
+      summary: "你写的 Python Agent 逻辑已被 CPython 转成字节码，底层网络与数据库引擎则早已由 C/Rust 编译器提前编译为紧凑的原生机器指令，载入内存待命。",
+      payload: `Python: res = db.query("P042")\nBytecode: LOAD_FAST db -> LOAD_METHOD query -> CALL 1\nNative x86-64: MOV RDI, [RBP-0x10] ; CALL 0x4012a0`,
+      highlight: "人类友好的代码被层层剥壳，变成 CPU 唯一能懂的指令序列。"
+    },
+    {
+      step: 7,
+      dir: "DOWN",
+      layerId: 4,
+      title: "CPU 取指、译码与寄存器运算",
+      actor: "CPU 核心 (PC / IR / ALU / Cache)",
+      summary: "PC 指向指令地址，指令经 L1 Cache 进入 IR 译码，操作数载入通用寄存器，ALU 在纳秒内完成哈希地址计算、字节比较与加密异或。",
+      payload: `Cycle 1 [FETCH]  PC=0x4012A0 -> IR=0x01D8 (ADD RAX, RBX)\nCycle 2 [DECODE] Opcode=ADD, Src=RBX, Dst=RAX\nCycle 3 [EXEC]   ALU(0x002A + 0x0010) -> RAX=0x003A`,
+      highlight: "每秒几十亿次节拍，全靠这一套机械而精密的三拍循环。"
+    },
+    {
+      step: 8,
+      dir: "DOWN",
+      layerId: 3,
+      title: "逻辑门阵列并行翻转运算",
+      actor: "ALU 组合逻辑电路",
+      summary: "CPU 里的一次 64-bit 加法或 SHA-256 加密，在门级电路里展开为数万个 XOR、AND、OR 逻辑门与超前进位链的瞬间电平传导。",
+      payload: `Bit[0]: S0 = A0 XOR B0        | C1 = A0 AND B0\nBit[1]: S1 = A1 XOR B1 XOR C1 | C2 = MAJ(A1,B1,C1)\n... 64 bits settle in < 0.5 nanoseconds`,
+      highlight: "所有复杂的智能与业务，最终都塌缩为布尔代数。"
+    },
+    {
+      step: 9,
+      dir: "DOWN",
+      layerId: 2,
+      title: "字符、JSON 与指令全部化作 01 比特流",
+      actor: "二进制编码层",
+      summary: "字母 'P' 是 01010000，数字 42 是 00101010，UTF-8 中文、指令码、TLS 密文在总线上全是一视同仁的 0 和 1 序列。",
+      payload: `"P042" (UTF-8 / ASCII):\n'P' = 01010000  '0' = 00110000\n'4' = 00110100  '2' = 00110010`,
+      highlight: "硬件不知道什么是「病例」，它只看到按时钟节拍流动的比特。"
+    },
+    {
+      step: 10,
+      dir: "UP",
+      layerId: 1,
+      title: "硅片上百亿晶体管开关 → 结果逐层回传",
+      actor: "MOSFET 物理层 → 屏幕像素点亮",
+      summary: "0.8V 栅极电压驱动纳米级硅沟道开合，完成计算并经光纤脉冲传回病例 JSON；再逆向穿越 1→10 层，AI 结合真实病例生成清晰回复，最终点亮你屏幕上的像素！",
+      payload: `Gate = 0.85V (HIGH -> '1') | Channel = CONDUCTING\nGate = 0.05V (LOW  -> '0') | Channel = BLOCKED\n↳ Return Path: L01 → ... → L09(病例行) → L10(AI 回复呈现)`,
+      highlight: "从沙子提纯的硅片到能协助医疗科研的 AI，10 层抽象环环相扣，没有任何一步是魔法。"
+    }
+  ]
+};
+
+
+// === labs-low.js ===
+/* ==========================================================================
+   Interactive Micro-Labs: Layers 1 to 7 (Silicon -> Operating System)
+   All labs persist state via callbacks and support instant 1-click Reset.
+   ========================================================================== */
+
+const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+window.CS_LABS = window.CS_LABS || {};
+
+/* --------------------------------------------------------------------------
+   L01: MOSFET Gate Threshold & CMOS NOT/NAND Live Circuit Lab
+   -------------------------------------------------------------------------- */
+window.CS_LABS[1] = {
+  defaultState: () => ({ vGate: 4.2, noise: 0.3, cmosA: 1, cmosB: 1, mode: "mosfet" }),
+  render(el, state, update) {
+    const noisyV = Math.max(0, Math.min(5, +(state.vGate + (Math.sin(state.vGate * 13) * state.noise)).toFixed(2)));
+    const isHigh = noisyV >= 3.0;
+    const isLow = noisyV <= 1.5;
+    const logicState = isHigh ? "1 (HIGH)" : isLow ? "0 (LOW)" : "⚠ 不确定禁区";
+    const channelOpacity = Math.max(0.06, Math.min(1, (noisyV - 1.2) / 2.2));
+    const currentFlow = isHigh ? 1 : 0;
+
+    // CMOS NAND truth
+    const nandOut = (state.cmosA && state.cmosB) ? 0 : 1;
+    const notOut = state.cmosA ? 0 : 1;
+
+    el.innerHTML = `
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn ${state.mode === 'mosfet' ? 'active' : ''}" data-act="mode" data-val="mosfet">1. MOSFET 物理开关 & 抗噪阈值</button>
+          <button class="seg-btn ${state.mode === 'cmos' ? 'active' : ''}" data-act="mode" data-val="cmos">2. CMOS 晶体管拼出逻辑门</button>
+        </div>
+      </div>
+
+      ${state.mode === 'mosfet' ? `
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>N-MOS 晶体管剖面（实时导电沟道）</span><span class="mono" style="color:${isHigh ? '#10b981' : isLow ? '#94a3b8' : '#f59e0b'}">${logicState}</span></div>
+          <svg viewBox="0 0 380 210" style="width:100%;height:auto;display:block;border-radius:10px;background:var(--bg-code);border:1px solid var(--border-subtle)">
+            <!-- Silicon P-Substrate -->
+            <rect x="24" y="102" width="332" height="86" rx="8" fill="rgba(148,163,184,0.12)" stroke="rgba(148,163,184,0.3)"/>
+            <text x="190" y="174" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="var(--font-mono)">P-Type Silicon Substrate (硅基底)</text>
+            <!-- Source & Drain N+ Wells -->
+            <rect x="44" y="102" width="76" height="44" rx="5" fill="rgba(59,130,246,0.28)" stroke="#3b82f6"/>
+            <text x="82" y="128" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">Source (N+)</text>
+            <rect x="260" y="102" width="76" height="44" rx="5" fill="rgba(59,130,246,0.28)" stroke="#3b82f6"/>
+            <text x="298" y="128" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">Drain (N+)</text>
+            <!-- Oxide Insulator -->
+            <rect x="120" y="88" width="140" height="14" fill="rgba(245,158,11,0.25)" stroke="rgba(245,158,11,0.6)"/>
+            <text x="190" y="99" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-family="var(--font-mono)">SiO₂ 绝缘层</text>
+            <!-- Metal Gate -->
+            <rect x="132" y="62" width="116" height="26" rx="5" fill="${isHigh ? 'rgba(245,158,11,0.35)' : 'rgba(148,163,184,0.2)'}" stroke="${isHigh ? '#f59e0b' : '#64748b'}" stroke-width="1.5"/>
+            <text x="190" y="79" text-anchor="middle" fill="var(--text-primary)" font-size="11.5" font-weight="700" font-family="var(--font-mono)">Gate: ${noisyV.toFixed(2)}V</text>
+            <line x1="190" y1="22" x2="190" y2="62" stroke="${isHigh ? '#f59e0b' : '#64748b'}" stroke-width="2.5"/>
+            <circle cx="190" cy="22" r="5" fill="${isHigh ? '#f59e0b' : '#64748b'}"/>
+            <!-- Electron Channel -->
+            <rect x="120" y="103" width="140" height="20" fill="rgba(16,185,129,${channelOpacity.toFixed(2)})"/>
+            ${currentFlow ? `
+              <line x1="116" y1="113" x2="264" y2="113" stroke="#34d399" stroke-width="3" stroke-dasharray="8 6">
+                <animate attributeName="stroke-dashoffset" from="28" to="0" dur="0.55s" repeatCount="indefinite"/>
+              </line>
+              <text x="190" y="142" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">⚡ 电子沟道导通 → 电流畅通 (ON)</text>
+            ` : `
+              <text x="190" y="142" text-anchor="middle" fill="var(--text-muted)" font-size="11">${isLow ? '⛔ 沟道截止 → 无电流 (OFF)' : '⚠ 阈值边界：不稳定半导通区'}</text>
+            `}
+          </svg>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>输入电压 & 模拟噪声实验</span><span class="mono">V_actual = ${noisyV.toFixed(2)}V</span></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+                <span>栅极控制电压 (Gate Voltage)</span>
+                <strong class="mono">${state.vGate.toFixed(2)} V</strong>
+              </div>
+              <input type="range" min="0" max="5" step="0.1" value="${state.vGate}" data-range="vGate" style="width:100%">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:3px" class="mono">
+                <span>0V (逻辑0)</span><span>1.5V 阈值</span><span>3.0V 阈值</span><span>5.0V (逻辑1)</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+                <span>叠加环境电磁干扰噪声 (±V)</span>
+                <strong class="mono">±${state.noise.toFixed(2)} V</strong>
+              </div>
+              <input type="range" min="0" max="1.2" step="0.1" value="${state.noise}" data-range="noise" style="width:100%">
+            </div>
+
+            <!-- Voltage Band Meter -->
+            <div style="padding:11px;border-radius:10px;background:var(--bg-code);border:1px solid var(--border-subtle)">
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:7px">抗噪电压分区（把滑块停在 4.2V 并拉大噪声，观察为何仍稳定输出 1）</div>
+              <div style="position:relative;height:22px;border-radius:7px;overflow:hidden;display:flex;font-size:10px;font-weight:700" class="mono">
+                <div style="width:30%;background:rgba(148,163,184,0.28);display:grid;place-items:center">0 区 (≤1.5V)</div>
+                <div style="width:30%;background:rgba(245,158,11,0.22);color:#f59e0b;display:grid;place-items:center">禁区</div>
+                <div style="width:40%;background:rgba(16,185,129,0.25);color:#10b981;display:grid;place-items:center">1 区 (≥3.0V)</div>
+                <div style="position:absolute;top:0;bottom:0;left:${(noisyV / 5) * 100}%;width:3px;background:#fff;box-shadow:0 0 8px #fff;transform:translateX(-50%);transition:left 0.12s"></div>
+              </div>
+            </div>
+
+            <div class="control-row" style="margin:0">
+              <button class="btn btn-sm btn-ghost" data-preset="0.4">测试低电平 (0.4V)</button>
+              <button class="btn btn-sm btn-ghost" data-preset="2.2">故意踩进禁区 (2.2V)</button>
+              <button class="btn btn-sm btn-ghost" data-preset="4.5">测试高电平 (4.5V)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      ` : `
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>CMOS 互补开关输入控制</span><span class="mono">仅需 4 颗晶体管 = 万能 NAND 门</span></div>
+          <div class="control-row">
+            <button class="bit-btn ${state.cmosA ? 'on' : ''}" data-toggle="cmosA" style="width:92px;font-size:15px">A = ${state.cmosA}</button>
+            <button class="bit-btn ${state.cmosB ? 'on' : ''}" data-toggle="cmosB" style="width:92px;font-size:15px">B = ${state.cmosB}</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div style="padding:12px;border-radius:10px;background:var(--bg-code);border:1px solid var(--border-subtle)">
+              <div style="font-size:11px;color:var(--text-muted)">CMOS NOT (2 颗晶体管)</div>
+              <div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;color:${notOut ? '#10b981' : '#94a3b8'}">NOT(A) = ${notOut}</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px">P-MOS ${state.cmosA ? '断开' : '导通接 VDD'} · N-MOS ${state.cmosA ? '导通接地' : '断开'}</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;background:var(--bg-code);border:1px solid var(--border-subtle)">
+              <div style="font-size:11px;color:var(--text-muted)">CMOS NAND (4 颗晶体管)</div>
+              <div class="mono" style="font-size:20px;font-weight:700;margin-top:4px;color:${nandOut ? '#10b981' : '#ef4444'}">NAND(A,B) = ${nandOut}</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px">${state.cmosA && state.cmosB ? '下方两颗 N-MOS 同时导通 → 拉低接地 (0)' : '至少一颗 P-MOS 导通 → 上拉至 VDD (1)'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-box-title"><span>为什么 NAND 被称为「数字宇宙的乐高积木」？</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.7">
+            只需要 <strong>4 颗 CMOS 晶体管</strong>就能做出一个 <strong>NAND（与非门）</strong>。数学上可以证明：<strong>所有</strong>逻辑门（NOT / AND / OR / XOR）、加法器、触发器、乃至整颗百亿晶体管 CPU，全都可以只用 NAND 门组合搭建出来！
+          </p>
+          <div class="code-block" style="margin-top:10px">
+            <div>NOT(A)   = NAND(A, A) = <strong style="color:var(--accent)">${notOut}</strong></div>
+            <div>AND(A,B) = NOT(NAND(A, B)) = <strong style="color:var(--accent)">${state.cmosA & state.cmosB}</strong></div>
+            <div>OR(A,B)  = NAND(NOT(A), NOT(B)) = <strong style="color:var(--accent)">${state.cmosA | state.cmosB}</strong></div>
+          </div>
+        </div>
+      </div>
+      `}
+    `;
+
+    el.querySelectorAll('[data-act="mode"]').forEach(b => b.onclick = () => update({ mode: b.dataset.val }));
+    el.querySelectorAll('[data-range]').forEach(inp => inp.oninput = () => update({ [inp.dataset.range]: parseFloat(inp.value) }));
+    el.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => update({ vGate: parseFloat(b.dataset.preset) }));
+    el.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => update({ [b.dataset.toggle]: state[b.dataset.toggle] ? 0 : 1 }));
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L02: 8-bit Universal Binary Decoder (Same Bits, 4 Interpretations!)
+   -------------------------------------------------------------------------- */
+window.CS_LABS[2] = {
+  defaultState: () => ({ value: 13 }), // Preloaded with 13 = 00001101 (user's Feynman checkpoint!)
+  render(el, state, update) {
+    const val = state.value & 0xff;
+    const bits = val.toString(2).padStart(8, "0").split("").map(Number);
+    const signed = val >= 128 ? val - 256 : val;
+    const asciiChar = (val >= 32 && val <= 126) ? `'${String.fromCharCode(val)}'` : (val === 13 ? "CR (回车控制符)" : "不可见控制符");
+    const hex = "0x" + val.toString(16).toUpperCase().padStart(2, "0");
+
+    // Interpret 8-bit as 3-3-2 RGB color AND 8-bit Grayscale (like medical X-ray pixel!)
+    const r = Math.round(((val >> 5) & 7) * 255 / 7);
+    const g = Math.round(((val >> 2) & 7) * 255 / 7);
+    const b = Math.round((val & 3) * 255 / 3);
+    const gray = val;
+
+    const terms = [];
+    bits.forEach((bit, idx) => {
+      if (bit) terms.push(`2^${7 - idx}(${1 << (7 - idx)})`);
+    });
+
+    el.innerHTML = `
+      <div class="lab-box" style="margin-bottom:14px">
+        <div class="lab-box-title">
+          <span>点击任意比特位翻转 0 ↔ 1（实时观察同一串比特的 4 种含义）</span>
+          <span class="mono" style="color:var(--accent)">BIN ${bits.join("")} · HEX ${hex}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div class="bit-row">
+            ${bits.map((bit, i) => `
+              <div class="bit-cell">
+                <button class="bit-btn ${bit ? 'on' : ''}" data-bit="${7 - i}">${bit}</button>
+                <span class="bit-weight">${1 << (7 - i)}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="control-row" style="margin:0">
+            <button class="btn btn-sm btn-ghost" data-set="13">13 (你的费曼例题)</button>
+            <button class="btn btn-sm btn-ghost" data-set="65">65 (字母 'A')</button>
+            <button class="btn btn-sm btn-ghost" data-set="200">200 (补码=-56)</button>
+            <button class="btn btn-sm btn-ghost" data-set="255">255 (全 1)</button>
+          </div>
+        </div>
+        <div class="mono" style="margin-top:10px;font-size:12px;color:var(--text-secondary)">
+          位权展开：${val} = ${terms.length ? terms.join(" + ") : "0"}
+        </div>
+      </div>
+
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>解释规则 ① 无符号整数 & 有符号补码</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="padding:10px;border-radius:10px;background:var(--bg-code)">
+              <div style="font-size:11px;color:var(--text-muted)">Unsigned uint8 (0..255)</div>
+              <div class="mono" style="font-size:24px;font-weight:750;color:var(--accent)">${val}</div>
+            </div>
+            <div style="padding:10px;border-radius:10px;background:var(--bg-code)">
+              <div style="font-size:11px;color:var(--text-muted)">Signed int8 (-128..127)</div>
+              <div class="mono" style="font-size:24px;font-weight:750;color:${signed < 0 ? '#f43f5e' : '#38bdf8'}">${signed}</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:8px">
+            最高位（128 位）在补码里代表符号权重 -128：只要翻转最左边那一位，200 立刻变成 -56！
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>解释规则 ② ASCII 字符表</span></div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="mono" style="min-width:66px;height:54px;border-radius:12px;background:var(--bg-code);border:1px solid var(--border-medium);display:grid;place-items:center;font-size:24px;font-weight:750;color:var(--accent)">
+              ${val >= 32 && val <= 126 ? String.fromCharCode(val) : "∅"}
+            </div>
+            <div style="font-size:12.5px;color:var(--text-secondary)">
+              <div>ASCII 解码结果：<strong class="mono" style="color:var(--text-primary)">${asciiChar}</strong></div>
+              <div style="margin-top:4px">试试点 65 ('A')、97 ('a') 或把第 5 位（权重 32）翻转，观察大小写字母只差 1 个比特！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>解释规则 ③ 医学灰度像素 & 8-bit 彩色像素</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--bg-code)">
+              <div style="width:40px;height:40px;border-radius:8px;background:rgb(${gray},${gray},${gray});border:1px solid var(--border-medium);flex-shrink:0"></div>
+              <div style="font-size:11.5px"><div style="font-weight:700">X 光灰度像素</div><div class="mono" style="color:var(--text-muted)">Luma ${gray}/255</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--bg-code)">
+              <div style="width:40px;height:40px;border-radius:8px;background:rgb(${r},${g},${b});border:1px solid var(--border-medium);flex-shrink:0"></div>
+              <div style="font-size:11.5px"><div style="font-weight:700">RGB332 像素</div><div class="mono" style="color:var(--text-muted)">(${r},${g},${b})</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>解释规则 ④ 音频 PCM 振幅采样点</span></div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <svg viewBox="0 0 180 56" style="width:180px;height:56px;background:var(--bg-code);border-radius:9px;border:1px solid var(--border-subtle);flex-shrink:0">
+              <line x1="0" y1="28" x2="180" y2="28" stroke="var(--border-medium)" stroke-dasharray="3 3"/>
+              <path d="M0 28 Q 22 ${28 - (val-128)/6}, 45 28 T 90 28 T 135 28 T 180 28" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="22" cy="${28 - (val-128)/6}" r="4.5" fill="var(--accent)"/>
+            </svg>
+            <div style="font-size:12px;color:var(--text-secondary)">
+              在音频文件里，这个字节表示某 1/44100 秒时刻扬声器振膜的位置：<strong class="mono">${Math.round((val - 128) / 1.28)}%</strong> 振幅偏移。
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-bit]').forEach(btn => {
+      btn.onclick = () => update({ value: val ^ (1 << Number(btn.dataset.bit)) });
+    });
+    el.querySelectorAll('[data-set]').forEach(btn => {
+      btn.onclick = () => update({ value: Number(btn.dataset.set) });
+    });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L03: Interactive Half/Full Adder & 4-bit Ripple-Carry Adder Circuit
+   -------------------------------------------------------------------------- */
+window.CS_LABS[3] = {
+  defaultState: () => ({ a: 7, b: 6, cin: 0 }),
+  render(el, state, update) {
+    const a = state.a & 15;
+    const b = state.b & 15;
+    let carry = state.cin ? 1 : 0;
+    const stages = [];
+    for (let i = 0; i < 4; i++) {
+      const ai = (a >> i) & 1;
+      const bi = (b >> i) & 1;
+      const xor1 = ai ^ bi;
+      const sum = xor1 ^ carry;
+      const cout = (ai & bi) | (xor1 & carry);
+      stages.push({ bit: i, ai, bi, cin: carry, xor1, sum, cout });
+      carry = cout;
+    }
+    const result4 = stages.reduce((acc, s) => acc + (s.sum << s.bit), 0);
+    const total = a + b + (state.cin ? 1 : 0);
+    const overflow = carry === 1;
+
+    el.innerHTML = `
+      <div class="lab-grid-2" style="margin-bottom:14px">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>输入 A（4-bit 无符号整数）</span><span class="mono" style="color:var(--accent)">${a} = ${a.toString(2).padStart(4,'0')}₂</span></div>
+          <div class="bit-row">
+            ${[3,2,1,0].map(i => `
+              <div class="bit-cell">
+                <button class="bit-btn ${(a>>i)&1 ? 'on' : ''}" data-flip="a" data-bit="${i}">${(a>>i)&1}</button>
+                <span class="bit-weight">A${i}(${1<<i})</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-box-title"><span>输入 B（4-bit 无符号整数）</span><span class="mono" style="color:var(--accent)">${b} = ${b.toString(2).padStart(4,'0')}₂</span></div>
+          <div class="bit-row">
+            ${[3,2,1,0].map(i => `
+              <div class="bit-cell">
+                <button class="bit-btn ${(b>>i)&1 ? 'on' : ''}" data-flip="b" data-bit="${i}">${(b>>i)&1}</button>
+                <span class="bit-weight">B${i}(${1<<i})</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>4-bit 行波进位加法器（从右往左看进位 C 像波浪一样传导！）</span>
+          <span class="mono" style="color:${overflow ? '#ef4444' : '#10b981'}">
+            ${a} + ${b}${state.cin ? ' + 1(Cin)' : ''} = ${total} ${overflow ? '⚠ 溢出! 4-bit 截断为 ' + result4 : '✓ 无溢出'}
+          </span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:10px;margin-top:8px">
+          ${[3,2,1,0].map(i => {
+            const s = stages[i];
+            return `
+              <div style="padding:12px;border-radius:12px;background:var(--bg-code);border:1.5px solid ${s.cout ? 'var(--accent)' : 'var(--border-subtle)'};position:relative">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)" class="mono">
+                  <span>FA #${i} (2^${i})</span>
+                  <span style="color:${s.cin ? '#f59e0b' : 'var(--text-muted)'}">Cin=${s.cin}</span>
+                </div>
+                <div class="mono" style="margin:8px 0;font-size:12.5px;line-height:1.7">
+                  <div>A${i}=${s.ai}, B${i}=${s.bi}</div>
+                  <div>XOR: ${s.ai}⊕${s.bi} = <strong>${s.xor1}</strong></div>
+                  <div>和 S${i} = ${s.xor1}⊕${s.cin} = <strong style="color:${s.sum ? '#10b981' : 'var(--text-secondary)'};font-size:15px">${s.sum}</strong></div>
+                </div>
+                <div class="mono" style="padding:4px 8px;border-radius:7px;font-size:11px;background:${s.cout ? 'rgba(239,68,68,0.18)' : 'var(--bg-surface)'};color:${s.cout ? '#f87171' : 'var(--text-muted)'}">
+                  ← 进位 Cout = ${s.cout}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="control-row" style="margin-top:14px;margin-bottom:0;justify-content:space-between">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-ghost" data-pair="7,6">7 + 6 = 13</button>
+            <button class="btn btn-sm btn-ghost" data-pair="15,1">15 + 1 (多米诺骨牌溢出!)</button>
+            <button class="btn btn-sm btn-ghost" data-pair="5,10">5 + 10 = 15 (零进位)</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="l3-cin" ${state.cin ? 'checked' : ''}> 初始进位 Cin = 1
+          </label>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-flip]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.flip;
+        update({ [key]: state[key] ^ (1 << Number(btn.dataset.bit)) });
+      };
+    });
+    el.querySelectorAll('[data-pair]').forEach(btn => {
+      btn.onclick = () => {
+        const [na, nb] = btn.dataset.pair.split(',').map(Number);
+        update({ a: na, b: nb, cin: 0 });
+      };
+    });
+    const cinBox = el.querySelector('#l3-cin');
+    if (cinBox) cinBox.onchange = () => update({ cin: cinBox.checked ? 1 : 0 });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L04: Step-by-Step Mini CPU (Fetch-Decode-Execute) + Memory Speed Telescope
+   -------------------------------------------------------------------------- */
+const CPU_PROGRAMS = {
+  add: {
+    name: "计算 7 + 6 并存入 RAM[15]",
+    code: [
+      { op: "LOAD", arg: 12, text: "LOAD [12] → ACC" },
+      { op: "ADD",  arg: 13, text: "ADD  [13] → ACC" },
+      { op: "STORE",arg: 15, text: "STORE ACC → [15]" },
+      { op: "HALT", arg: 0,  text: "HALT (停机)" }
+    ],
+    ram: { 12: 7, 13: 6, 15: 0 }
+  },
+  loop: {
+    name: "循环累加 1 + 2 + 3 + 4",
+    code: [
+      { op: "LOAD", arg: 12, text: "LOAD [12](sum) → ACC" },
+      { op: "ADD",  arg: 13, text: "ADD  [13](i)   → ACC" },
+      { op: "STORE",arg: 12, text: "STORE ACC → [12](sum)" },
+      { op: "DEC",  arg: 13, text: "DEC  [13](i--)" },
+      { op: "JNZ",  arg: 0,  text: "JNZ  [13]>0 跳回 PC=0" },
+      { op: "HALT", arg: 0,  text: "HALT (结果在 RAM[12])" }
+    ],
+    ram: { 12: 0, 13: 4 }
+  }
+};
+
+window.CS_LABS[4] = {
+  defaultState: () => ({
+    prog: "add", pc: 0, acc: 0, ir: "待取指", phase: "FETCH",
+    halted: false, cycles: 0, lastMem: -1,
+    ram: Array.from({ length: 16 }, (_, i) => (CPU_PROGRAMS.add.ram[i] ?? 0)),
+    log: "点击「单步推进」观察 CPU 的 Fetch → Decode → Execute 三拍循环。"
+  }),
+  render(el, state, update) {
+    const program = CPU_PROGRAMS[state.prog];
+
+    const stepOnce = () => {
+      if (state.halted) return;
+      const ram = [...state.ram];
+      if (state.phase === "FETCH") {
+        const inst = program.code[state.pc] || { op: "HALT", arg: 0, text: "HALT" };
+        update({
+          ir: inst.text,
+          phase: "DECODE",
+          lastMem: state.pc,
+          log: `[FETCH] 从指令区 PC=${state.pc} 取出指令「${inst.text}」装入指令寄存器 IR。`
+        });
+      } else if (state.phase === "DECODE") {
+        const inst = program.code[state.pc] || { op: "HALT", arg: 0, text: "HALT" };
+        update({
+          phase: "EXECUTE",
+          log: `[DECODE] 控制单元译码：操作码=${inst.op}，目标地址/参数=${inst.arg}，准备唤醒 ALU/总线。`
+        });
+      } else {
+        const inst = program.code[state.pc] || { op: "HALT", arg: 0, text: "HALT" };
+        let { pc, acc, halted, lastMem } = state;
+        let log = "";
+        if (inst.op === "LOAD") {
+          acc = ram[inst.arg]; lastMem = inst.arg; pc++;
+          log = `[EXECUTE] 从 RAM[${inst.arg}] 读取数值 ${acc} 装入累加器 ACC，PC→${pc}。`;
+        } else if (inst.op === "ADD") {
+          const v = ram[inst.arg]; acc = acc + v; lastMem = inst.arg; pc++;
+          log = `[EXECUTE] ALU 计算 ACC + RAM[${inst.arg}](${v}) = ${acc}，写回 ACC，PC→${pc}。`;
+        } else if (inst.op === "STORE") {
+          ram[inst.arg] = acc; lastMem = inst.arg; pc++;
+          log = `[EXECUTE] 将 ACC(${acc}) 写回内存 RAM[${inst.arg}]，PC→${pc}。`;
+        } else if (inst.op === "DEC") {
+          ram[inst.arg] = Math.max(0, ram[inst.arg] - 1); lastMem = inst.arg; pc++;
+          log = `[EXECUTE] ALU 将 RAM[${inst.arg}] 减 1，现为 ${ram[inst.arg]}，PC→${pc}。`;
+        } else if (inst.op === "JNZ") {
+          lastMem = 13;
+          if (ram[13] > 0) { pc = inst.arg; log = `[EXECUTE] 检查 RAM[13]=${ram[13]} ≠ 0，条件跳转生效：PC 重置回 ${pc}！`; }
+          else { pc++; log = `[EXECUTE] 检查 RAM[13]=0，退出循环，PC→${pc}。`; }
+        } else {
+          halted = true;
+          log = `[EXECUTE] 收到 HALT 停机指令！程序执行完成，共耗 ${state.cycles + 1} 个指令周期。`;
+        }
+        update({ pc, acc, ram, halted, lastMem, phase: "FETCH", cycles: state.cycles + 1, log });
+      }
+    };
+
+    const loadProg = (key) => {
+      const p = CPU_PROGRAMS[key];
+      update({
+        prog: key, pc: 0, acc: 0, ir: "待取指", phase: "FETCH",
+        halted: false, cycles: 0, lastMem: -1,
+        ram: Array.from({ length: 16 }, (_, i) => (p.ram[i] ?? 0)),
+        log: `已加载程序「${p.name}」，点击单步推进开始运行。`
+      });
+    };
+
+    el.innerHTML = `
+      <div class="control-row" style="justify-content:space-between">
+        <div class="seg-group">
+          <button class="seg-btn ${state.prog === 'add' ? 'active' : ''}" data-prog="add">程序 A：7 + 6</button>
+          <button class="seg-btn ${state.prog === 'loop' ? 'active' : ''}" data-prog="loop">程序 B：循环累加 1..4</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-primary" id="cpu-step" ${state.halted ? 'disabled' : ''}>▶ 单步推进 (${state.phase})</button>
+          <button class="btn btn-sm btn-ghost" id="cpu-reset">重置 CPU</button>
+        </div>
+      </div>
+
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>CPU 核心寄存器与执行节拍</span><span class="mono">周期: ${state.cycles}</span></div>
+          <div class="reg-grid" style="margin-bottom:12px">
+            <div class="reg-card ${state.phase === 'FETCH' ? 'active' : ''}">
+              <div class="reg-name">PC (程序计数器)</div>
+              <div class="reg-val">${state.pc}</div>
+            </div>
+            <div class="reg-card ${state.phase === 'DECODE' ? 'active' : ''}">
+              <div class="reg-name">当前节拍</div>
+              <div class="reg-val" style="color:var(--accent);font-size:14px">${state.halted ? 'HALTED' : state.phase}</div>
+            </div>
+            <div class="reg-card ${state.phase === 'EXECUTE' ? 'active' : ''}">
+              <div class="reg-name">ACC (累加寄存器)</div>
+              <div class="reg-val" style="color:#38bdf8">${state.acc}</div>
+            </div>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;background:var(--bg-code);border:1px solid var(--border-subtle);margin-bottom:10px">
+            <div class="mono" style="font-size:11px;color:var(--text-muted)">IR (指令寄存器)</div>
+            <div class="mono" style="font-size:13.5px;font-weight:700;color:var(--text-primary);margin-top:2px">${state.ir}</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;min-height:42px">${state.log}</div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>指令区 & 16 字节模拟 RAM</span><span class="mono">数据在 [12..15]</span></div>
+          <div class="code-block" style="margin-bottom:10px;padding:8px 10px">
+            ${program.code.map((c, idx) => `
+              <div class="code-line ${idx === state.pc && !state.halted ? 'hl' : ''}">
+                <span class="code-ln">${idx}</span>
+                <span>${c.text}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="ram-grid">
+            ${state.ram.map((v, i) => `
+              <div class="ram-cell ${i === state.lastMem ? 'mem-hl' : ''}">
+                <div style="font-size:9.5px;color:var(--text-muted)">[${i}]</div>
+                <div style="font-weight:700">${v}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-box" style="margin-top:14px">
+        <div class="lab-box-title"><span>存储层级速度望远镜（如果把 L1 缓存 1 ns 放大成人类 1 秒）</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)"><div class="mono" style="font-weight:700;color:#ec4899">寄存器 / L1 Cache</div><div class="mono" style="font-size:12px">~1 ns → <strong>1 秒</strong>（手心拿取）</div></div>
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)"><div class="mono" style="font-weight:700;color:#a855f7">内存 RAM</div><div class="mono" style="font-size:12px">~100 ns → <strong>1.7 分钟</strong>（起身找桌）</div></div>
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)"><div class="mono" style="font-weight:700;color:#3b82f6">NVMe SSD 硬盘</div><div class="mono" style="font-size:12px">~50 µs → <strong>14 小时</strong>（去仓库）</div></div>
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)"><div class="mono" style="font-weight:700;color:#10b981">跨城网络 API</div><div class="mono" style="font-size:12px">~30 ms → <strong>1 年</strong>（跨海邮寄）</div></div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => loadProg(b.dataset.prog));
+    const stepBtn = el.querySelector('#cpu-step');
+    if (stepBtn) stepBtn.onclick = stepOnce;
+    const rstBtn = el.querySelector('#cpu-reset');
+    if (rstBtn) rstBtn.onclick = () => loadProg(state.prog);
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L05: Python -> Bytecode -> Machine Code Microscope
+   -------------------------------------------------------------------------- */
+const CODE_LAYERS = [
+  {
+    py: "dose_mg = 50",
+    bc: "LOAD_CONST 50\nSTORE_NAME 'dose_mg'",
+    asm: "MOV QWORD [rbp-8], 50   ; 直接写入栈内存",
+    explain: "Python 先创建整数对象 50 并绑定变量名；底层 CPython 解释器实际跑的是编译好的 C 机器指令。"
+  },
+  {
+    py: "total = dose_mg + 25",
+    bc: "LOAD_NAME  'dose_mg'\nLOAD_CONST 25\nBINARY_OP  + (ADD)\nSTORE_NAME 'total'",
+    asm: "MOV RAX, [rbp-8]\nADD RAX, 25             ; CPU ALU 执行真实加法\nMOV [rbp-16], RAX",
+    explain: "CPU 永远看不懂 'dose_mg + 25' 这串字符！只有翻译成 ADD 机器码和二进制数，ALU 才会干活。"
+  },
+  {
+    py: "if total > 60:",
+    bc: "LOAD_NAME  'total'\nLOAD_CONST 60\nCOMPARE_OP >\nPOP_JUMP_IF_FALSE -> L5",
+    asm: "CMP QWORD [rbp-16], 60  ; 比较并置标志位\nJLE .skip_alert         ; 若 <=60 修改 PC 跳转",
+    explain: "高级语言的 if 分支，落到 CPU 底层就是「减法比较标志位 + 条件修改程序计数器 PC」。"
+  },
+  {
+    py: "    alert = 'HIGH_DOSE'",
+    bc: "LOAD_CONST 'HIGH_DOSE'\nSTORE_NAME 'alert'",
+    asm: "LEA RAX, [rel str_ptr]\nMOV [rbp-24], RAX",
+    explain: "字符串常量存在只读数据段，变量里只保存指向它的内存地址指针。"
+  }
+];
+
+window.CS_LABS[5] = {
+  defaultState: () => ({ line: 1, mode: "python" }),
+  render(el, state, update) {
+    const cur = CODE_LAYERS[state.line];
+    el.innerHTML = `
+      <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px">
+        点击任意一行 Python 代码，透视它如何层层降维成 <strong>CPython 字节码</strong> 与 <strong>x86-64 机器指令</strong>：
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>① 人类可读：Python 源码</span></div>
+          <div class="code-block">
+            ${CODE_LAYERS.map((item, idx) => `
+              <div class="code-line ${idx === state.line ? 'hl' : ''}" data-line="${idx}">
+                <span class="code-ln">${idx + 1}</span>
+                <span>${item.py}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-box-title"><span>② 虚拟机中间层：CPython 字节码</span></div>
+          <pre class="code-block" style="margin:0;color:#c084fc;white-space:pre-wrap">${cur.bc}</pre>
+        </div>
+        <div class="lab-box">
+          <div class="lab-box-title"><span>③ 硬件等价：原生汇编 / 机器指令</span></div>
+          <pre class="code-block" style="margin:0;color:#38bdf8;white-space:pre-wrap">${cur.asm}</pre>
+        </div>
+      </div>
+
+      <div class="lab-box" style="margin-top:12px">
+        <div class="lab-box-title"><span>当前行翻译解说 & 编译 vs 解释对比</span></div>
+        <p style="font-size:13px;color:var(--text-primary);margin-bottom:10px">${cur.explain}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px">
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)">
+            <strong style="color:#38bdf8">C / Rust / CUDA（编译型）</strong>
+            <div style="color:var(--text-secondary);margin-top:3px">提前一次性编成机器码 → 启动略需编译，运行时 CPU 直接狂飙（适合 PyTorch 底层算子）。</div>
+          </div>
+          <div style="padding:10px;border-radius:10px;background:var(--bg-code)">
+            <strong style="color:#c084fc">Python（解释型 + C 扩展）</strong>
+            <div style="color:var(--text-secondary);margin-top:3px">写完即跑、调参极快；循环慢，但调用 NumPy/PyTorch 时直接切入底层编译好的 C++/CUDA 核函数！</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-line]').forEach(row => {
+      row.onclick = () => update({ line: Number(row.dataset.line) });
+    });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L06: Binary Search Race & Hash Table Collision Lab
+   -------------------------------------------------------------------------- */
+const SORTED_ARR = [3, 7, 11, 14, 19, 23, 28, 31, 36, 42, 47, 53, 58, 64, 71, 79];
+
+window.CS_LABS[6] = {
+  defaultState: () => ({
+    tab: "search", target: 58, sorted: true,
+    hashMode: "chaining",
+    keys: ["case_01", "ct_scan", "mri_09", "patient_a"],
+    newKey: "xray_12"
+  }),
+  render(el, state, update) {
+    const arr = state.sorted ? SORTED_ARR : [42, 7, 79, 14, 58, 3, 71, 28, 11, 64, 19, 53, 36, 23, 47, 31];
+    // Compute Linear vs Binary search trace
+    const linSteps = [];
+    for (let i = 0; i < arr.length; i++) {
+      linSteps.push(i);
+      if (arr[i] === state.target) break;
+    }
+    const binSteps = [];
+    let lo = 0, hi = arr.length - 1, binFound = false;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      binSteps.push(mid);
+      if (arr[mid] === state.target) { binFound = true; break; }
+      if (arr[mid] < state.target) lo = mid + 1;
+      else hi = mid - 1;
+    }
+
+    // Simple deterministic hash
+    const hashFn = (s) => {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 8;
+      return h;
+    };
+
+    const buckets = Array.from({ length: 8 }, () => []);
+    const openSlots = Array(8).fill(null);
+    const probeLogs = [];
+    state.keys.forEach(k => {
+      const h = hashFn(k);
+      buckets[h].push(k);
+      let idx = h, steps = 0;
+      while (openSlots[idx] !== null && steps < 8) { idx = (idx + 1) % 8; steps++; }
+      if (steps < 8) openSlots[idx] = { key: k, home: h, probes: steps };
+      probeLogs.push({ key: k, home: h, finalIdx: idx, collided: steps > 0 });
+    });
+
+    el.innerHTML = `
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn ${state.tab === 'search' ? 'active' : ''}" data-tab="search">1. 二分查找 O(log n) vs 线性 O(n)</button>
+          <button class="seg-btn ${state.tab === 'hash' ? 'active' : ''}" data-tab="hash">2. 哈希冲突：链地址法 vs 开放寻址法</button>
+        </div>
+      </div>
+
+      ${state.tab === 'search' ? `
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>点击数组中任意数字作为查找目标</span>
+          <span class="mono">线性需 <strong style="color:#f59e0b">${linSteps.length} 步</strong> · 二分仅需 <strong style="color:${binFound ? '#10b981' : '#ef4444'}">${binSteps.length} 步 ${binFound ? '✓' : '✗ 无序失效!'}</strong></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:10px 0">
+          ${arr.map((v, idx) => {
+            const isTarget = v === state.target;
+            const inBin = binSteps.includes(idx);
+            return `
+              <button data-target="${v}" style="padding:10px 4px;border-radius:10px;border:1.5px solid ${isTarget ? '#10b981' : inBin ? 'var(--accent)' : 'var(--border-subtle)'};background:${isTarget ? 'rgba(16,185,129,0.2)' : inBin ? 'rgba(var(--accent-rgb),0.16)' : 'var(--bg-code)'};color:var(--text-primary);font-family:var(--font-mono);font-weight:700;cursor:pointer">
+                <div style="font-size:10px;color:var(--text-muted)">[${idx}]</div>
+                <div style="font-size:15px">${v}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="control-row" style="margin:10px 0 0;justify-content:space-between">
+          <div style="font-size:12.5px;color:var(--text-secondary)">
+            二分探测路径下标：<span class="mono" style="color:var(--accent)">${binSteps.map(i => `[${i}]=${arr[i]}`).join(" → ")}</span>
+          </div>
+          <button class="btn btn-sm ${state.sorted ? 'btn-ghost' : 'btn-primary'}" id="l6-sort-toggle">
+            ${state.sorted ? '🔀 打乱顺序（验证为何必须有序）' : '✓ 恢复有序数组'}
+          </button>
+        </div>
+      </div>
+      ` : `
+      <div class="lab-box">
+        <div class="control-row" style="justify-content:space-between">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" class="text-input" id="l6-key-in" value="${escHtml(state.newKey)}" placeholder="输入键名" style="width:150px">
+            <button class="btn btn-sm btn-primary" id="l6-add-key">+ 插入键</button>
+            <button class="btn btn-sm btn-ghost" id="l6-clear-keys">清空重来</button>
+          </div>
+          <div class="seg-group">
+            <button class="seg-btn ${state.hashMode === 'chaining' ? 'active' : ''}" data-hm="chaining">链地址法 (Chaining)</button>
+            <button class="seg-btn ${state.hashMode === 'open' ? 'active' : ''}" data-hm="open">开放寻址 (线性探测)</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px">
+          ${state.hashMode === 'chaining'
+            ? buckets.map((list, i) => `
+              <div style="padding:10px;border-radius:10px;background:var(--bg-code);border:1px solid ${list.length > 1 ? '#f59e0b' : 'var(--border-subtle)'}">
+                <div class="mono" style="font-size:11px;color:var(--text-muted)">Bucket [${i}] ${list.length > 1 ? '⚡碰撞→链表' : ''}</div>
+                <div class="mono" style="font-size:12px;margin-top:6px;min-height:22px;color:var(--text-primary)">
+                  ${list.length ? list.map(escHtml).join(" → ") : '<span style="opacity:0.35">空</span>'}
+                </div>
+              </div>
+            `).join("")
+            : openSlots.map((slot, i) => `
+              <div style="padding:10px;border-radius:10px;background:var(--bg-code);border:1px solid ${slot && slot.probes > 0 ? '#f59e0b' : 'var(--border-subtle)'}">
+                <div class="mono" style="font-size:11px;color:var(--text-muted)">Slot [${i}] ${slot && slot.probes > 0 ? `顺延+${slot.probes}` : ''}</div>
+                <div class="mono" style="font-size:12px;margin-top:6px;min-height:22px;color:var(--text-primary)">
+                  ${slot ? `${escHtml(slot.key)} <span style="font-size:10px;color:var(--text-muted)">(h=${slot.home})</span>` : '<span style="opacity:0.35">空</span>'}
+                </div>
+              </div>
+            `).join("")
+          }
+        </div>
+      </div>
+      `}
+    `;
+
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => update({ tab: b.dataset.tab }));
+    el.querySelectorAll('[data-target]').forEach(b => b.onclick = () => update({ target: Number(b.dataset.target) }));
+    const sortBtn = el.querySelector('#l6-sort-toggle');
+    if (sortBtn) sortBtn.onclick = () => update({ sorted: !state.sorted });
+    el.querySelectorAll('[data-hm]').forEach(b => b.onclick = () => update({ hashMode: b.dataset.hm }));
+    const addBtn = el.querySelector('#l6-add-key');
+    if (addBtn) addBtn.onclick = () => {
+      const val = (el.querySelector('#l6-key-in').value || "").trim();
+      if (!val || state.keys.length >= 8) return;
+      update({ keys: [...state.keys, val], newKey: "item_" + (state.keys.length + 1) });
+    };
+    const clrBtn = el.querySelector('#l6-clear-keys');
+    if (clrBtn) clrBtn.onclick = () => update({ keys: ["case_01"], newKey: "case_02" });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L07: OS Single-Core Scheduler + Virtual Memory MMU + PATH Diagnostic Shell
+   -------------------------------------------------------------------------- */
+window.CS_LABS[7] = {
+  defaultState: () => ({
+    tab: "sched", tick: 0, quantum: 2,
+    mmuAttack: false,
+    pathBad: true, cmdInput: "python"
+  }),
+  render(el, state, update) {
+    const procs = [
+      { id: "P1", name: "Chrome 浏览器", color: "#3b82f6" },
+      { id: "P2", name: "Python 训练",   color: "#a855f7" },
+      { id: "P3", name: "音乐播放器",    color: "#10b981" }
+    ];
+    const slots = Array.from({ length: 12 }, (_, t) => procs[Math.floor(t / state.quantum) % 3]);
+    const activeProc = slots[state.tick % 12];
+
+    const pathEntries = state.pathBad
+      ? ["C:\\Windows\\System32", "C:\\Python312\\python.exe"]
+      : ["C:\\Windows\\System32", "C:\\Python312"];
+
+    const pathSteps = pathEntries.map(entry => {
+      const candidate = entry.replace(/\\$/, "") + "\\" + state.cmdInput + ".exe";
+      const ok = !state.pathBad && entry === "C:\\Python312" && state.cmdInput.toLowerCase() === "python";
+      return { entry, candidate, ok };
+    });
+    const pathFound = pathSteps.some(s => s.ok);
+
+    el.innerHTML = `
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn ${state.tab === 'sched' ? 'active' : ''}" data-tab="sched">1. 单核并发时间片调度</button>
+          <button class="seg-btn ${state.tab === 'mmu' ? 'active' : ''}" data-tab="mmu">2. 虚拟内存隔离 (MMU)</button>
+          <button class="seg-btn ${state.tab === 'path' ? 'active' : ''}" data-tab="path">3. PATH 排错终端</button>
+        </div>
+      </div>
+
+      ${state.tab === 'sched' ? `
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>单核 CPU 正在执行：<strong style="color:${activeProc.color}">${activeProc.id} ${activeProc.name}</strong></span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="mono" style="font-size:11.5px">时间片=${state.quantum}ms</span>
+            <input type="range" min="1" max="4" value="${state.quantum}" id="l7-q" style="width:80px">
+            <button class="btn btn-sm btn-primary" id="l7-tick">⏭ 下一个时钟滴答</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:12px 0">
+          ${slots.map((p, idx) => `
+            <div style="padding:12px 2px;border-radius:8px;text-align:center;font-family:var(--font-mono);font-size:11px;font-weight:700;background:${p.color}28;border:2px solid ${idx === (state.tick % 12) ? '#fff' : p.color + '66'};color:${p.color};transform:${idx === (state.tick % 12) ? 'scale(1.06)' : 'none'};transition:all 0.2s">
+              ${p.id}<div style="font-size:9px;opacity:0.7">t${idx}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div style="font-size:12.5px;color:var(--text-secondary)">
+          微观上同一时刻只有一个进程占用单核 CPU；宏观上 OS 每隔几毫秒就保存寄存器现场并切换进程，人眼看到的就像三个程序完全同时在跑。
+        </div>
+      </div>
+      ` : state.tab === 'mmu' ? `
+      <div class="lab-box">
+        <div class="lab-box-title"><span>两个进程都写入「虚拟地址 0x1000」，为什么互不覆盖？</span></div>
+        <div class="lab-grid-2">
+          <div style="padding:12px;border-radius:10px;background:var(--bg-code);border:1px solid rgba(59,130,246,0.4)">
+            <div class="mono" style="color:#3b82f6;font-weight:700">进程 A (微信)</div>
+            <div class="mono" style="font-size:12px;margin-top:6px">虚拟地址 <span style="color:#fff">0x1000</span> → 页表映射 → 物理 RAM <strong>Frame #4</strong></div>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:var(--bg-code);border:1px solid rgba(16,185,129,0.4)">
+            <div class="mono" style="color:#10b981;font-weight:700">进程 B (Python)</div>
+            <div class="mono" style="font-size:12px;margin-top:6px">虚拟地址 <span style="color:#fff">0x1000</span> → 页表映射 → 物理 RAM <strong>Frame #9</strong></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <button class="btn btn-sm ${state.mmuAttack ? 'btn-ghost' : 'btn-primary'}" id="l7-atk">
+            ${state.mmuAttack ? '↺ 恢复正常内存访问' : '💥 尝试让进程 A 越界偷读进程 B 的 Frame #9'}
+          </button>
+          <span class="mono" style="font-size:12.5px;color:${state.mmuAttack ? '#ef4444' : '#10b981'}">
+            ${state.mmuAttack ? '🛑 MMU 硬件拦截 → SIGSEGV (Segmentation Fault) 进程 A 被 OS 强制终止！' : '✓ 各自隔离在独立虚拟地址空间，安全运行'}
+          </span>
+        </div>
+      </div>
+      ` : `
+      <div class="lab-box">
+        <div class="control-row" style="justify-content:space-between">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="mono" style="color:var(--accent)">PS C:\\&gt;</span>
+            <input class="text-input" id="l7-cmd" value="${escHtml(state.cmdInput)}" style="width:130px">
+          </div>
+          <div class="seg-group">
+            <button class="seg-btn ${state.pathBad ? 'active' : ''}" data-pb="1">❌ 错误 PATH（填了 python.exe）</button>
+            <button class="seg-btn ${!state.pathBad ? 'active' : ''}" data-pb="0">✓ 正确 PATH（填了目录 C:\\Python312）</button>
+          </div>
+        </div>
+        <div class="code-block">
+          <div style="color:var(--text-muted);margin-bottom:6px"># Shell 依次把 PATH 中的每一项当作「目录」拼接 ${escHtml(state.cmdInput)}.exe：</div>
+          ${pathSteps.map((s, i) => `
+            <div style="margin-bottom:4px;color:${s.ok ? '#10b981' : '#f87171'}">
+              [${i + 1}] 尝试查找：${escHtml(s.candidate)} → ${s.ok ? '✓ 命中可执行文件！启动 Python 解释器' : '✗ 不存在（路径无效）'}
+            </div>
+          `).join("")}
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-weight:700;color:${pathFound ? '#10b981' : '#ef4444'}">
+            ${pathFound ? '>>> Python 3.12.x ready!' : `❌ '${escHtml(state.cmdInput)}' 不是内部或外部命令！（把目录路径放进 PATH，不要放 .exe 文件本身）`}
+          </div>
+        </div>
+      </div>
+      `}
+    `;
+
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => update({ tab: b.dataset.tab }));
+    const q = el.querySelector('#l7-q');
+    if (q) q.oninput = () => update({ quantum: Number(q.value) });
+    const tick = el.querySelector('#l7-tick');
+    if (tick) tick.onclick = () => update({ tick: state.tick + 1 });
+    const atk = el.querySelector('#l7-atk');
+    if (atk) atk.onclick = () => update({ mmuAttack: !state.mmuAttack });
+    el.querySelectorAll('[data-pb]').forEach(b => b.onclick = () => update({ pathBad: b.dataset.pb === "1" }));
+    const cmd = el.querySelector('#l7-cmd');
+    if (cmd) cmd.oninput = () => update({ cmdInput: cmd.value });
+  }
+};
+
+
+// === labs-high.js ===
+/* ==========================================================================
+   Interactive Micro-Labs: Layers 8, 9, 10 (Network -> Database -> AI & Agents)
+   ========================================================================== */
+
+window.CS_LABS = window.CS_LABS || {};
+
+/* --------------------------------------------------------------------------
+   L08: URL Anatomy + TCP Packet Loss Retransmission + HTTP Semantics
+   -------------------------------------------------------------------------- */
+const NET_PRESETS = {
+  local: {
+    url: "http://localhost:3000/api/cases?id=42",
+    proto: "HTTP (明文应用层协议)",
+    host: "localhost → 127.0.0.1 (本机回环，不出网卡)",
+    port: "3000 (定位本机上跑的后端服务进程)",
+    path: "/api/cases?id=42 (请求哪一份具体资源)",
+    status: "200 OK",
+    resBody: `{ "case_id": "P042", "fracture": "Distal Radius", "stage": "pre_op" }`
+  },
+  cloud: {
+    url: "https://api.med-ai.org:443/v1/diagnose",
+    proto: "HTTPS (HTTP + TLS 1.3 端到端加密)",
+    host: "api.med-ai.org → DNS 递归查表 → 104.21.48.92",
+    port: "443 (HTTPS 默认端口)",
+    path: "/v1/diagnose (POST 提交结构化问诊数据)",
+    status: "200 OK",
+    resBody: `{ "risk_level": "moderate", "next_check": "术前凝血常规" }`
+  },
+  notfound: {
+    url: "https://api.med-ai.org/v1/unknown",
+    proto: "HTTPS (连接成功，但业务路由不存在)",
+    host: "api.med-ai.org → 104.21.48.92",
+    port: "443 (TCP 握手已成功送达字节流)",
+    path: "/v1/unknown (服务器找不到对应路径)",
+    status: "404 Not Found",
+    resBody: `{ "error": "route_not_found", "hint": "TCP 送到了，是 HTTP 语义告诉你查无此页" }`
+  }
+};
+
+window.CS_LABS[8] = {
+  defaultState: () => ({ preset: "local", dropPkt: false, phase: 4 }),
+  render(el, state, update) {
+    const p = NET_PRESETS[state.preset];
+    const phases = [
+      { id: 1, title: "① DNS 寻址", desc: p.host },
+      { id: 2, title: "② 端口 & TCP 三次握手", desc: `SYN → SYN-ACK → ACK，锁定目标端口 ${p.port}` },
+      { id: 3, title: "③ TCP 可靠传输字节流", desc: state.dropPkt ? "⚠ 模拟分包 #2 在路由器丢失！发送端超时未收到 ACK#2 → 自动重传分包 #2 → 按序拼装成功！" : "3 个数据包（Seq 1, 2, 3）全部收到 ACK 签收，字节流零丢失、零乱序送达。" },
+      { id: 4, title: "④ HTTP 请求/响应语义", desc: `服务器按 HTTP 协议解析路径 ${p.path}，返回状态码 ${p.status} 与 JSON 正文。` }
+    ];
+
+    el.innerHTML = `
+      <div class="control-row" style="justify-content:space-between">
+        <div class="seg-group">
+          <button class="seg-btn ${state.preset === 'local' ? 'active' : ''}" data-pre="local">localhost:3000</button>
+          <button class="seg-btn ${state.preset === 'cloud' ? 'active' : ''}" data-pre="cloud">HTTPS 云端 API</button>
+          <button class="seg-btn ${state.preset === 'notfound' ? 'active' : ''}" data-pre="notfound">404（对比 TCP 与 HTTP）</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+          <input type="checkbox" id="l8-drop" ${state.dropPkt ? 'checked' : ''}> ⚡ 模拟网络丢包（看 TCP 自动重传）
+        </label>
+      </div>
+
+      <div class="lab-box" style="margin-bottom:14px">
+        <div class="lab-box-title"><span>URL 结构解剖</span><span class="mono" style="color:var(--accent)">${p.url}</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:12px">
+          <div style="padding:9px;border-radius:9px;background:var(--bg-code)"><div class="mono" style="color:#06b6d4;font-weight:700">协议</div><div style="color:var(--text-secondary);margin-top:2px">${p.proto}</div></div>
+          <div style="padding:9px;border-radius:9px;background:var(--bg-code)"><div class="mono" style="color:#3b82f6;font-weight:700">主机 / IP</div><div style="color:var(--text-secondary);margin-top:2px">${p.host}</div></div>
+          <div style="padding:9px;border-radius:9px;background:var(--bg-code)"><div class="mono" style="color:#a855f7;font-weight:700">端口号</div><div style="color:var(--text-secondary);margin-top:2px">${p.port}</div></div>
+          <div style="padding:9px;border-radius:9px;background:var(--bg-code)"><div class="mono" style="color:#10b981;font-weight:700">资源路径</div><div style="color:var(--text-secondary);margin-top:2px">${p.path}</div></div>
+        </div>
+      </div>
+
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title"><span>分阶段通信流水线（点击任意一步聚焦）</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${phases.map(ph => `
+              <button data-ph="${ph.id}" style="text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid ${state.phase === ph.id ? 'var(--accent)' : 'var(--border-subtle)'};background:${state.phase === ph.id ? 'rgba(var(--accent-rgb),0.14)' : 'var(--bg-code)'};color:var(--text-primary);cursor:pointer;font-family:inherit">
+                <div style="font-size:12.5px;font-weight:700">${ph.title}</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-top:3px">${ph.desc}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-box-title"><span>HTTP 真实报文透视</span><span class="mono" style="color:${p.status.startsWith('2') ? '#10b981' : '#f59e0b'}">${p.status}</span></div>
+          <pre class="code-block" style="margin:0 0 10px;white-space:pre-wrap"><span style="color:#06b6d4">&gt; GET ${p.path.split(' ')[0]} HTTP/1.1</span>
+Host: ${state.preset === 'local' ? 'localhost:3000' : 'api.med-ai.org'}
+Accept: application/json
+
+<span style="color:${p.status.startsWith('2') ? '#10b981' : '#f59e0b'}">&lt; HTTP/1.1 ${p.status}</span>
+Content-Type: application/json
+
+${p.resBody}</pre>
+          <div style="font-size:12px;color:var(--text-secondary)">
+            💡 注意看 404 场景：<strong>TCP 完全成功</strong>（数据包一字不差送到服务器了），但 <strong>HTTP 语义层</strong>回复 404 告诉你“没有这个接口”。这就是传输层与应用层的清晰边界！
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => update({ preset: b.dataset.pre }));
+    el.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => update({ phase: Number(b.dataset.ph) }));
+    const drop = el.querySelector('#l8-drop');
+    if (drop) drop.onchange = () => update({ dropPkt: drop.checked, phase: 3 });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L09: Database Frontier Lab — B+ Tree Index Race & ACID Crash Rollback Sandbox
+   -------------------------------------------------------------------------- */
+window.CS_LABS[9] = {
+  defaultState: () => ({
+    tab: "acid",
+    rowsPower: 6, // 10^6 = 1,000,000 rows
+    searchId: 684210,
+    useAcid: true,
+    srcBal: 1000,
+    dstBal: 500,
+    txStep: 0, // 0 idle, 1 step1 done (debited), 2 crashed!, 3 committed, 4 rolled back
+    walLog: ["[READY] 数据库处于一致状态：总资产 = 1500"]
+  }),
+  render(el, state, update) {
+    const totalRows = Math.pow(10, state.rowsPower);
+    const fullScanIO = Math.round(totalRows / 200); // ~200 rows per 8KB disk page
+    const btreeDepth = state.rowsPower <= 4 ? 2 : state.rowsPower <= 6 ? 3 : 4;
+    const speedup = Math.round(fullScanIO / btreeDepth);
+
+    const startTx = () => {
+      const log = [
+        state.useAcid ? "[WAL] BEGIN TRANSACTION tx_901" : "[NO-TX] 直接写入磁盘文件（无事务保护）",
+        state.useAcid ? "[WAL] WRITE undo_log: src 1000→700" : "[DISK] 立刻改写源账户：1000 → 700",
+        "⏳ 步骤 1 完成（源账户已扣 300），准备执行步骤 2（给目标账户 +300）…"
+      ];
+      update({ srcBal: 700, dstBal: 500, txStep: 1, walLog: log });
+    };
+
+    const crashMidway = () => {
+      if (state.txStep !== 1) return;
+      if (state.useAcid) {
+        update({
+          txStep: 2,
+          walLog: [
+            ...state.walLog,
+            "⚡ BOOM! 机房突然断电！步骤 2 未执行，也没有 COMMIT 记录！",
+            "👉 点击「重启数据库恢复」观察 WAL 日志如何拯救数据。"
+          ]
+        });
+      } else {
+        update({
+          txStep: 2,
+          walLog: [
+            ...state.walLog,
+            "⚡ BOOM! 突然断电！源账户已扣款变成 700，目标账户仍是 500！",
+            "❌ 300 元凭空蒸发（总资产 1500 → 1200），且无日志可自动回滚！"
+          ]
+        });
+      }
+    };
+
+    const finishOrRecover = () => {
+      if (state.txStep === 1) {
+        update({
+          dstBal: 800,
+          txStep: 3,
+          walLog: [
+            ...state.walLog,
+            state.useAcid ? "[WAL] WRITE dst 500→800 & COMMIT tx_901 ✓" : "[DISK] 改写目标账户：500 → 800",
+            "✅ 转账成功！总资产仍严格守恒 = 1500。"
+          ]
+        });
+      } else if (state.txStep === 2 && state.useAcid) {
+        update({
+          srcBal: 1000,
+          dstBal: 500,
+          txStep: 4,
+          walLog: [
+            ...state.walLog,
+            "🔄 重启扫描 WAL：发现 tx_901 缺少 COMMIT 标记 → 触发原子回滚 (ROLLBACK)！",
+            "✅ 源账户恢复为 1000，目标账户保持 500，总资产守恒 = 1500！"
+          ]
+        });
+      }
+    };
+
+    const resetTx = () => update({
+      srcBal: 1000, dstBal: 500, txStep: 0,
+      walLog: ["[READY] 数据库处于一致状态：总资产 = 1500"]
+    });
+
+    const totalSum = state.srcBal + state.dstBal;
+    const corrupted = totalSum !== 1500 && state.txStep === 2 && !state.useAcid;
+
+    el.innerHTML = `
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn ${state.tab === 'acid' ? 'active' : ''}" data-tab="acid">1. ACID 事务 & 断电回滚沙盒（必玩！）</button>
+          <button class="seg-btn ${state.tab === 'btree' ? 'active' : ''}" data-tab="btree">2. B+ 树索引 vs 全表扫描竞速</button>
+        </div>
+      </div>
+
+      ${state.tab === 'acid' ? `
+      <div class="lab-grid-2">
+        <div class="lab-box">
+          <div class="lab-box-title">
+            <span>模拟转账 / 临床双表联动更新</span>
+            <span class="mono" style="color:${corrupted ? '#ef4444' : '#10b981'}">总守恒校验: ${totalSum} ${corrupted ? '❌ 账平不了!' : '✓'}</span>
+          </div>
+          <div class="control-row">
+            <div class="seg-group">
+              <button class="seg-btn ${state.useAcid ? 'active' : ''}" data-acid="1">🛡️ 开启 ACID 事务 (WAL)</button>
+              <button class="seg-btn ${!state.useAcid ? 'active' : ''}" data-acid="0">⚠️ 无事务裸写文件</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">
+            <div style="padding:12px;border-radius:11px;background:var(--bg-code);border:1.5px solid ${state.srcBal !== 1000 ? '#f59e0b' : 'var(--border-subtle)'}">
+              <div style="font-size:11px;color:var(--text-muted)">账户 A / 主病例表</div>
+              <div class="mono" style="font-size:24px;font-weight:750;margin-top:2px">${state.srcBal}</div>
+            </div>
+            <div style="padding:12px;border-radius:11px;background:var(--bg-code);border:1.5px solid ${state.dstBal !== 500 ? '#10b981' : 'var(--border-subtle)'}">
+              <div style="font-size:11px;color:var(--text-muted)">账户 B / 关联明细表</div>
+              <div class="mono" style="font-size:24px;font-weight:750;margin-top:2px">${state.dstBal}</div>
+            </div>
+          </div>
+
+          <div class="control-row" style="margin:0">
+            ${state.txStep === 0 ? `<button class="btn btn-sm btn-primary" id="db-start">▶ 第 1 步：开始事务（A 扣 300）</button>` : ''}
+            ${state.txStep === 1 ? `
+              <button class="btn btn-sm btn-primary" id="db-finish">✓ 第 2 步：B 加 300 并提交</button>
+              <button class="btn btn-sm" id="db-crash" style="border-color:#ef4444;color:#f87171">⚡ 趁现在拔电源！（模拟崩溃）</button>
+            ` : ''}
+            ${state.txStep === 2 && state.useAcid ? `<button class="btn btn-sm btn-primary" id="db-finish">🔄 重启数据库（WAL 自动回滚）</button>` : ''}
+            ${state.txStep !== 0 ? `<button class="btn btn-sm btn-ghost" id="db-reset">复位账户</button>` : ''}
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-box-title"><span>数据库引擎内部日志（WAL / Disk Trace）</span></div>
+          <div class="code-block" style="min-height:142px;display:flex;flex-direction:column;gap:5px">
+            ${state.walLog.map(line => `<div style="color:${line.includes('❌') || line.includes('BOOM') ? '#f87171' : line.includes('✅') ? '#10b981' : 'var(--text-secondary)'}">${line}</div>`).join("")}
+          </div>
+        </div>
+      </div>
+      ` : `
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>病例表规模：<strong class="mono" style="color:var(--accent)">${totalRows.toLocaleString()} 行</strong></span>
+          <span class="mono" style="color:#10b981">B+ 树加速比：快约 ${speedup.toLocaleString()} 倍</span>
+        </div>
+        <div class="control-row">
+          <span style="font-size:12.5px">拖动调整数据表行数：</span>
+          <input type="range" min="3" max="8" step="1" value="${state.rowsPower}" id="db-rows" style="width:200px">
+          <span class="mono" style="font-size:12px;color:var(--text-muted)">10^${state.rowsPower} 行</span>
+        </div>
+        <div class="lab-grid-2">
+          <div style="padding:13px;border-radius:11px;background:var(--bg-code);border:1px solid rgba(239,68,68,0.35)">
+            <div style="font-size:12px;color:#f87171;font-weight:700">无索引：全表扫描 (Full Table Scan)</div>
+            <div class="mono" style="font-size:22px;font-weight:750;margin:6px 0">${fullScanIO.toLocaleString()} 次磁盘页 I/O</div>
+            <div class="bar-meter"><div class="bar-meter-fill" style="width:100%;background:#ef4444"></div></div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:6px">像把百万行 Excel/CSV 从头翻到尾，耗时随数据量线性暴涨 O(N)。</div>
+          </div>
+          <div style="padding:13px;border-radius:11px;background:var(--bg-code);border:1px solid rgba(16,185,129,0.45)">
+            <div style="font-size:12px;color:#10b981;font-weight:700">有主键索引：B+ 树查找 (Index Scan)</div>
+            <div class="mono" style="font-size:22px;font-weight:750;margin:6px 0">${btreeDepth} 次磁盘页 I/O</div>
+            <div class="bar-meter"><div class="bar-meter-fill" style="width:${Math.max(3, Math.round(btreeDepth / Math.max(10, fullScanIO) * 100))}%;background:#10b981"></div></div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:6px">根节点 → 分支节点 → 叶子节点，哪怕 1 亿行也只要 4 次跳跃！</div>
+          </div>
+        </div>
+      </div>
+      `}
+    `;
+
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => update({ tab: b.dataset.tab }));
+    el.querySelectorAll('[data-acid]').forEach(b => b.onclick = () => update({
+      useAcid: b.dataset.acid === "1", srcBal: 1000, dstBal: 500, txStep: 0,
+      walLog: [b.dataset.acid === "1" ? "[READY] 已开启 ACID + WAL 保护" : "[READY] 已切换为无事务裸写模式"]
+    }));
+    const sBtn = el.querySelector('#db-start'); if (sBtn) sBtn.onclick = startTx;
+    const cBtn = el.querySelector('#db-crash'); if (cBtn) cBtn.onclick = crashMidway;
+    const fBtn = el.querySelector('#db-finish'); if (fBtn) fBtn.onclick = finishOrRecover;
+    const rBtn = el.querySelector('#db-reset'); if (rBtn) rBtn.onclick = resetTx;
+    const rows = el.querySelector('#db-rows'); if (rows) rows.oninput = () => update({ rowsPower: Number(rows.value) });
+  }
+};
+
+/* --------------------------------------------------------------------------
+   L10: LLM Tokenizer + Self-Attention + Temperature Softmax + Agent Loop
+   -------------------------------------------------------------------------- */
+const ATTN_TOKENS = ["患者", "术后", "第3天", "出现", "发热", "，", "建议", "查", "血常规"];
+const ATTN_MATRIX = {
+  0: [0.22, 0.25, 0.06, 0.08, 0.22, 0.01, 0.04, 0.03, 0.09],
+  1: [0.18, 0.26, 0.19, 0.05, 0.20, 0.01, 0.02, 0.02, 0.07],
+  2: [0.06, 0.38, 0.24, 0.08, 0.16, 0.01, 0.02, 0.01, 0.04],
+  3: [0.12, 0.14, 0.10, 0.20, 0.34, 0.01, 0.03, 0.02, 0.04],
+  4: [0.14, 0.31, 0.12, 0.06, 0.15, 0.01, 0.04, 0.04, 0.13],
+  5: [0.10, 0.10, 0.10, 0.10, 0.25, 0.15, 0.10, 0.05, 0.05],
+  6: [0.08, 0.12, 0.04, 0.04, 0.24, 0.02, 0.14, 0.12, 0.20],
+  7: [0.05, 0.08, 0.03, 0.03, 0.22, 0.01, 0.12, 0.16, 0.30],
+  8: [0.11, 0.24, 0.08, 0.04, 0.33, 0.01, 0.04, 0.06, 0.09]
+};
+
+const NEXT_CANDIDATES = [
+  { tok: "血常规", logit: 4.8 },
+  { tok: "CRP/降钙素原", logit: 4.1 },
+  { tok: "伤口渗液", logit: 3.3 },
+  { tok: "体温曲线", logit: 2.5 },
+  { tok: "喝杯奶茶", logit: 0.4 }
+];
+
+const AGENT_STAGES = [
+  { role: "1. 用户输入", badge: "USER", text: "「查一下我病例库里 P042 术后第3天的风险指标」" },
+  { role: "2. LLM 决策输出工单", badge: "TOOL_CALL", text: `模型并不直接碰数据库，而是输出 JSON：\n{ "tool": "sql_query", "args": { "patient_id": "P042", "day": 3 } }` },
+  { role: "3. 宿主程序执行真实代码", badge: "L1–L9 EXEC", text: "宿主程序走 OS → 网络 → PostgreSQL B+树索引查出真实行：\n{ \"temp_c\": 38.6, \"wbc\": 13.4, \"wound\": \"轻度红肿\" }" },
+  { role: "4. 结果回填 LLM 生成回答", badge: "FINAL ANSWER", text: "模型看到真实化验数据（锚定事实、告别幻觉），输出结构化临床提示并提醒由主管医生复核。" }
+];
+
+window.CS_LABS[10] = {
+  defaultState: () => ({ tab: "softmax", temp: 0.4, sampled: "", attnIdx: 4, agentStep: 0 }),
+  render(el, state, update) {
+    // Compute real Softmax(logit / T)
+    const T = Math.max(0.05, state.temp);
+    const maxL = Math.max(...NEXT_CANDIDATES.map(c => c.logit / T));
+    const exps = NEXT_CANDIDATES.map(c => Math.exp(c.logit / T - maxL));
+    const sumExp = exps.reduce((a, b) => a + b, 0);
+    const probs = NEXT_CANDIDATES.map((c, i) => ({ ...c, p: exps[i] / sumExp }));
+
+    const doSample = () => {
+      let r = Math.random(), acc = 0, pick = probs[0].tok;
+      for (const item of probs) {
+        acc += item.p;
+        if (r <= acc) { pick = item.tok; break; }
+      }
+      update({ sampled: pick });
+    };
+
+    const weights = ATTN_MATRIX[state.attnIdx];
+
+    el.innerHTML = `
+      <div class="control-row">
+        <div class="seg-group">
+          <button class="seg-btn ${state.tab === 'softmax' ? 'active' : ''}" data-tab="softmax">1. Next-Token & Temperature 采样</button>
+          <button class="seg-btn ${state.tab === 'attn' ? 'active' : ''}" data-tab="attn">2. Self-Attention 注意力热力</button>
+          <button class="seg-btn ${state.tab === 'agent' ? 'active' : ''}" data-tab="agent">3. Agent 工具调用闭环</button>
+        </div>
+      </div>
+
+      ${state.tab === 'softmax' ? `
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>上下文：「骨科患者术后第3天突发高热，优先检查 ___」</span>
+          <span class="mono" style="color:var(--accent)">Temperature T = ${state.temp.toFixed(2)}</span>
+        </div>
+        <div class="control-row" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px">
+            <span style="font-size:12px">严谨 (0.1)</span>
+            <input type="range" min="0.1" max="1.8" step="0.05" value="${state.temp}" id="l10-t" style="flex:1">
+            <span style="font-size:12px">发散/胡言 (1.8)</span>
+          </div>
+          <button class="btn btn-sm btn-primary" id="l10-sample">🎲 按当前概率采样一个词</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          ${probs.map(item => `
+            <div style="display:grid;grid-template-columns:125px 1fr 56px;align-items:center;gap:10px">
+              <span class="mono" style="font-size:12.5px;font-weight:${item.tok === state.sampled ? '750' : '500'};color:${item.tok === state.sampled ? 'var(--accent)' : 'var(--text-primary)'}">${item.tok}</span>
+              <div class="bar-meter"><div class="bar-meter-fill" style="width:${(item.p * 100).toFixed(1)}%"></div></div>
+              <span class="mono" style="font-size:12px;text-align:right">${(item.p * 100).toFixed(1)}%</span>
+            </div>
+          `).join("")}
+        </div>
+        <div style="margin-top:11px;font-size:12.5px;color:var(--text-secondary)">
+          ${state.sampled ? `🎯 刚刚采样命中：<strong style="color:var(--accent)">「${state.sampled}」</strong> —— 试试把 T 拉到 1.8，看「喝杯奶茶」这种离谱词的概率如何飙升！` : '拖动 Temperature 滑块观察 Softmax(logit / T) 如何实时重塑概率分布。'}
+        </div>
+      </div>
+      ` : state.tab === 'attn' ? `
+      <div class="lab-box">
+        <div class="lab-box-title"><span>点击任意 Token，查看它最「关注」句子里的哪些词</span><span class="mono">当前 Query:「${ATTN_TOKENS[state.attnIdx]}」</span></div>
+        <div style="margin:8px 0 14px">
+          ${ATTN_TOKENS.map((t, i) => `
+            <button class="attn-word ${i === state.attnIdx ? 'selected' : ''}" data-ai="${i}" style="box-shadow:inset 0 -3px 0 rgba(20,184,166,${Math.min(1, weights[i] * 3).toFixed(2)})">
+              ${t} <span class="mono" style="font-size:10.5px;opacity:0.75">${Math.round(weights[i] * 100)}%</span>
+            </button>
+          `).join("")}
+        </div>
+        <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.65">
+          例如选中<strong>「血常规」</strong>或<strong>「发热」</strong>时，模型自动把最高注意力权重投向<strong>「术后」</strong>与<strong>「发热」</strong>——这就是 Transformer 能跨越词距理解临床因果上下文的数学核心（全部由 GPU 矩阵乘法在底层的 L1–L4 上完成）。
+        </div>
+      </div>
+      ` : `
+      <div class="lab-box">
+        <div class="lab-box-title">
+          <span>揭秘 AI Agent（为什么 AI 助手能真干活？）</span>
+          <button class="btn btn-sm btn-primary" id="l10-next">▶ 推进下一步 (${state.agentStep + 1}/4)</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px">
+          ${AGENT_STAGES.map((st, idx) => `
+            <div data-as="${idx}" style="padding:12px;border-radius:11px;cursor:pointer;background:${idx === state.agentStep ? 'rgba(var(--accent-rgb),0.14)' : 'var(--bg-code)'};border:1.5px solid ${idx === state.agentStep ? 'var(--accent)' : 'var(--border-subtle)'};opacity:${idx <= state.agentStep ? '1' : '0.45'};transition:all 0.2s">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <strong style="font-size:12.5px">${st.role}</strong>
+                <span class="mono" style="font-size:10px;color:var(--accent)">${st.badge}</span>
+              </div>
+              <pre style="margin:0;white-space:pre-wrap;font-family:var(--font-sans);font-size:12px;color:var(--text-secondary);line-height:1.55">${st.text}</pre>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      `}
+    `;
+
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => update({ tab: b.dataset.tab }));
+    const tSlider = el.querySelector('#l10-t'); if (tSlider) tSlider.oninput = () => update({ temp: parseFloat(tSlider.value) });
+    const sampBtn = el.querySelector('#l10-sample'); if (sampBtn) sampBtn.onclick = doSample;
+    el.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => update({ attnIdx: Number(b.dataset.ai) }));
+    const nextBtn = el.querySelector('#l10-next'); if (nextBtn) nextBtn.onclick = () => update({ agentStep: (state.agentStep + 1) % 4 });
+    el.querySelectorAll('[data-as]').forEach(card => card.onclick = () => update({ agentStep: Number(card.dataset.as) }));
+  }
+};
+
+
+// === app.js ===
+/* ==========================================================================
+   SILICON TO INTELLIGENCE — Main Workbench Controller
+   Features:
+   - 3 Spatial Views: Atlas Overview, Layer Studio, End-to-End 10-Layer Trace
+   - LocalStorage Persistence for Lab States & Feynman Drafts + 1-Click Reset
+   - Raycast/Linear Style Command Palette (Ctrl+K / Cmd+K)
+   - Dual Theme (Obsidian Lab Dark / Architectural Studio Light)
+   - One-Click Markdown Feynman Card Export for ChatGPT/Codex Verification
+   ========================================================================== */
+
+(function () {
+  const STORAGE_KEY = "cs_full_stack_atlas_v1";
+  const DATA = window.CS_ATLAS_DATA;
+  const LABS = window.CS_LABS;
+
+  const defaultStore = () => ({
+    theme: "dark",
+    view: "overview", // overview | studio | trace
+    activeLayer: 9,   // Start focused on L09 Database (user's active frontier!)
+    traceStep: 0,
+    labStates: {},
+    practiced: {},    // { layerId: true } — local sandbox practice only
+    feynmanNotes: {}  // { layerId: "..." }
+  });
+
+  let store = loadStore();
+  let traceTimer = null;
+  let cmdSelected = 0;
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultStore();
+      return { ...defaultStore(), ...JSON.parse(raw) };
+    } catch {
+      return defaultStore();
+    }
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch { /* ignore quota */ }
+  }
+
+  function getLayer(id) {
+    return DATA.layers.find(l => l.id === id) || DATA.layers[0];
+  }
+
+  function getLabState(layerId) {
+    const lab = LABS[layerId];
+    if (!store.labStates[layerId]) {
+      store.labStates[layerId] = lab.defaultState();
+    }
+    return store.labStates[layerId];
+  }
+
+  function applyThemeAndAccent() {
+    document.documentElement.setAttribute("data-theme", store.theme);
+    const layer = store.view === "trace"
+      ? getLayer(DATA.traceSteps[store.traceStep].layerId)
+      : getLayer(store.activeLayer);
+    document.documentElement.style.setProperty("--accent", layer.color);
+    document.documentElement.style.setProperty("--accent-rgb", layer.rgb);
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.textContent = store.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  /* ------------------------------------------------------------------------
+     Navigation & View Switching
+     ------------------------------------------------------------------------ */
+  function setView(view, layerId) {
+    if (traceTimer) { clearInterval(traceTimer); traceTimer = null; }
+    store.view = view;
+    if (layerId) store.activeLayer = layerId;
+    saveStore();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openLayer(id) {
+    setView("studio", id);
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 1: Atlas Overview
+     ------------------------------------------------------------------------ */
+  function renderOverview() {
+    const root = document.getElementById("view-overview");
+    const practicedCount = Object.keys(store.practiced).length;
+    const notesCount = Object.values(store.feynmanNotes).filter(v => (v || "").trim().length > 10).length;
+    const reversedLayers = [...DATA.layers].reverse(); // Top L10 AI -> Bottom L01 Silicon
+
+    root.innerHTML = `
+      <section class="overview-hero">
+        <div>
+          <div class="hero-kicker"><span>●</span> 10 层全栈精密分层仪 · 专为医学 AI 科研铺路</div>
+          <h1 class="hero-title">从一粒硅片到 AI 智能体：计算机底层全景图</h1>
+          <p class="hero-desc">
+            每一层都隐藏下一层的复杂性，并向上提供清晰接口。点击任意层级进入<strong>可动手微实验台</strong>，或开启「全栈穿越剧场」，亲眼见证一句 AI 提问如何瞬间穿透 10 层世界。
+          </p>
+        </div>
+        <div class="hero-cta-group">
+          <button class="btn btn-primary" id="hero-go-l9">✨ 从当前推进点开始（L09 数据库）</button>
+          <button class="btn" id="hero-go-trace">⚡ 开启 10 层全栈穿越剧场</button>
+        </div>
+      </section>
+
+      <div class="overview-grid">
+        <div class="stack-card">
+          <div class="stack-header">
+            <div>
+              <div style="font-weight:750;font-size:15px">十层计算抽象塔（点击任意层进入实验台）</div>
+              <div style="font-size:12px;color:var(--text-muted)">顶层最接近人类意图与医学应用 · 底层回归物理电压与晶体管</div>
+            </div>
+            <div class="stack-direction-pills">
+              <span>↑ 抽象度升高</span>
+              <span>↓ 执行落地</span>
+            </div>
+          </div>
+
+          <div class="stack-tower">
+            ${reversedLayers.map(layer => {
+              const hasPracticed = !!store.practiced[layer.id];
+              const hasNote = (store.feynmanNotes[layer.id] || "").trim().length > 10;
+              return `
+                <div class="layer-row ${layer.isFrontier ? 'is-frontier' : ''}" data-open-layer="${layer.id}" style="--layer-color:${layer.color}">
+                  <div class="layer-badge">
+                    <span>${layer.code}</span>
+                    <small>${layer.id === 10 ? 'TOP' : layer.id === 1 ? 'BASE' : 'LVL'}</small>
+                  </div>
+                  <div class="layer-row-body">
+                    <div class="layer-row-top">
+                      <span class="layer-row-name">${layer.name}</span>
+                      <span class="layer-row-en">${layer.en}</span>
+                      ${layer.isFrontier ? `<span class="pill pill-frontier">当前推进焦点</span>` : ''}
+                    </div>
+                    <div class="layer-row-summary">${layer.summary}</div>
+                  </div>
+                  <div class="layer-row-meta">
+                    <span class="pill pill-accent" style="--layer-color:${layer.color}">${layer.latency}</span>
+                    <span class="pill ${hasNote ? 'pill-frontier' : hasPracticed ? 'pill-done' : ''}">
+                      ${hasNote ? '✓ 已写费曼草稿' : hasPracticed ? '● 实验已演练' : layer.historyNote}
+                    </span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <aside class="side-stack">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>本机演练仪表盘</span>
+              <button class="btn btn-sm btn-ghost" id="btn-reset-all">↺ 全部复位</button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-value" style="color:var(--accent)">10</div>
+                <div class="stat-label">完整交互实验</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" style="color:#38bdf8">${practicedCount}/10</div>
+                <div class="stat-label">本机已演练</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" style="color:#10b981">${notesCount}/10</div>
+                <div class="stat-label">费曼复述草稿</div>
+              </div>
+            </div>
+            <div class="notice-bar">
+              <strong>账本边界说明</strong>：此处仅保存在你本机浏览器（localStorage），用于记住实验现场与费曼草稿，<strong>不替代</strong>正式进度账本。每层均可一键复制「费曼自测卡」粘贴到 ChatGPT / Codex 做真实核验。
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>跨越 1 亿倍的时间尺度感</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted)">0.3 ns → 500 ms</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px">
+              如果把底层一颗晶体管开关（0.3 纳秒）拉长成人类世界的 <strong>0.3 秒</strong>，顶层生成 1 个 AI Token 相当于等待 <strong>1 年以上</strong>：
+            </p>
+            <div class="scale-list">
+              ${[1, 4, 7, 9, 8, 10].map(id => {
+                const l = getLayer(id);
+                return `
+                  <div class="scale-item">
+                    <div class="scale-item-head">
+                      <span><strong>${l.code}</strong> ${l.short}</span>
+                      <span class="mono" style="color:var(--text-muted)">${l.latency} · ≈ ${l.latencyHuman}</span>
+                    </div>
+                    <div class="scale-track">
+                      <div class="scale-fill" style="width:${l.latencyPct}%;background:${l.color}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>给未来医学 AI 科研的 3 条隐藏主线</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--text-secondary);line-height:1.6">
+              <div><strong style="color:#f97316">① 精度与压缩线</strong>：L02 补码/编码 → CT 12-bit 灰阶 & 大模型 INT4/BF16 量化。</div>
+              <div><strong style="color:#ec4899">② 算力与瓶颈线</strong>：L03 加法器 → L04 存储墙 → GPU Tensor Core 与 FlashAttention。</div>
+              <div><strong style="color:#10b981">③ 工程落地线</strong>：L07 Linux/Docker → L08 MCP/联邦学习 → L09 PostgreSQL+pgvector → L10 多智能体评测。</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    root.querySelector('#hero-go-l9').onclick = () => openLayer(9);
+    root.querySelector('#hero-go-trace').onclick = () => setView("trace");
+    root.querySelectorAll('[data-open-layer]').forEach(row => {
+      row.onclick = () => openLayer(Number(row.dataset.openLayer));
+    });
+    root.querySelector('#btn-reset-all').onclick = () => {
+      const keepTheme = store.theme;
+      store = defaultStore();
+      store.theme = keepTheme;
+      saveStore();
+      renderAll();
+      showToast("已重置全部本机实验现场与演练状态");
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 2: Layer Studio Workbench
+     ------------------------------------------------------------------------ */
+  function renderStudio() {
+    const root = document.getElementById("view-studio");
+    const layer = getLayer(store.activeLayer);
+    const reversedLayers = [...DATA.layers].reverse();
+    const noteVal = store.feynmanNotes[layer.id] || "";
+
+    root.innerHTML = `
+      <div class="studio-layout">
+        <aside class="layer-rail">
+          <div class="rail-title">
+            <span>分层电梯</span>
+            <span class="kbd">[ / ]</span>
+          </div>
+          <div class="rail-list">
+            ${reversedLayers.map(l => {
+              const hasNote = (store.feynmanNotes[l.id] || "").trim().length > 10;
+              const hasPr = !!store.practiced[l.id];
+              return `
+                <button class="rail-item ${l.id === layer.id ? 'active' : ''}" data-jump="${l.id}" style="--layer-color:${l.color}">
+                  <span class="rail-dot">${l.id}</span>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.short}</span>
+                  <span class="rail-status ${hasNote ? 'feynman' : hasPr ? 'practiced' : ''}" title="${hasNote ? '已写费曼草稿' : hasPr ? '已演练' : '未演练'}"></span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </aside>
+
+        <main class="studio-main">
+          <!-- Hero Header -->
+          <section class="studio-hero">
+            <div class="studio-hero-top">
+              <div class="studio-layer-tag">
+                <span>${layer.code} · LAYER ${layer.id} / 10</span>
+                <span class="pill">${layer.historyNote}</span>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--text-muted)">典型时间尺度：${layer.latency}</div>
+            </div>
+            <h2 class="studio-title">${layer.name} <span class="mono" style="font-size:15px;font-weight:500;color:var(--text-muted)">${layer.en}</span></h2>
+            <div class="first-principle">
+              <strong>一句话本质：</strong>${layer.firstPrinciple}
+            </div>
+            <div class="bridge-bar">
+              <button class="bridge-btn" id="bridge-down" ${layer.below ? '' : 'disabled'}>
+                <div>
+                  <span class="bridge-label">↓ 向下依赖（靠谁支撑）</span>
+                  <strong>${layer.below ? `L0${layer.below.id}：${layer.below.text}` : '物理世界最底层（硅原子与电磁场）'}</strong>
+                </div>
+                <span>${layer.below ? '→' : ''}</span>
+              </button>
+              <button class="bridge-btn" id="bridge-up" ${layer.above ? '' : 'disabled'}>
+                <div>
+                  <span class="bridge-label">↑ 向上赋能（为谁服务）</span>
+                  <strong>${layer.above ? `L${String(layer.above.id).padStart(2,'0')}：${layer.above.text}` : '直面人类意图与医学科研应用'}</strong>
+                </div>
+                <span>${layer.above ? '→' : ''}</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Interactive Micro-Lab -->
+          <section class="lab-shell">
+            <div class="lab-header">
+              <div class="lab-header-left">
+                <span class="live-dot"></span>
+                <div>
+                  <div style="font-weight:750;font-size:14px">${layer.labTitle}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted)">交互实验现场会自动保存在本机 · 随时可一键复位</div>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-ghost" id="lab-reset-btn">↺ 复位本层实验</button>
+            </div>
+            <div class="lab-body" id="lab-mount"></div>
+          </section>
+
+          <!-- Intuition + Mechanism + Pitfalls -->
+          <section class="knowledge-grid">
+            <article class="k-card">
+              <h4>💡 直觉类比</h4>
+              <p>${layer.intuition}</p>
+            </article>
+            <article class="k-card">
+              <h4>⚙️ 底层机制</h4>
+              <p>${layer.mechanism}</p>
+            </article>
+            <article class="k-card">
+              <h4>🚧 常见误区排雷</h4>
+              <ul>${layer.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
+            </article>
+          </section>
+
+          <!-- Future Horizon & Med-AI Bridge -->
+          <section class="panel-card" style="border-color:rgba(var(--accent-rgb),0.38);background:linear-gradient(135deg, rgba(var(--accent-rgb),0.09), var(--bg-elevated) 62%)">
+            <div class="panel-title" style="margin-bottom:8px">
+              <span>🔭 前沿视野 · 给未来医学 AI / 科研的铺垫</span>
+              <span class="pill pill-accent" style="--layer-color:${layer.color}">${layer.horizon.tag}</span>
+            </div>
+            <div style="font-weight:750;font-size:15px;margin-bottom:6px">${layer.horizon.title}</div>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.72">${layer.horizon.body}</p>
+          </section>
+
+          <!-- Feynman Self-Check & Export -->
+          <section class="feynman-card">
+            <div class="panel-title">
+              <span>🧪 费曼复述自测台（讲给 10 岁小孩或同学听）</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-ghost" id="toggle-rubric">👁 查看参考要点</button>
+                <button class="btn btn-sm btn-primary" id="copy-feynman">📋 复制自测卡到 Chat 核验</button>
+              </div>
+            </div>
+            ${layer.feynmanQuestions.map((q, i) => `
+              <div class="feynman-q"><strong class="mono" style="color:var(--accent)">Q${i + 1}.</strong> ${q}</div>
+            `).join("")}
+            <textarea class="feynman-textarea" id="feynman-input" placeholder="在这里用你自己的大白话尝试回答上面的问题（自动暂存本机，可一键复制给 ChatGPT / Codex 批改）…">${esc(noteVal)}</textarea>
+            <div class="rubric-box" id="rubric-box">
+              <strong>✅ 核对参考要点：</strong><br>${layer.feynmanRubric}
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+
+    // Wire rail & bridges
+    root.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.onclick = () => openLayer(Number(btn.dataset.jump));
+    });
+    const bDown = root.querySelector('#bridge-down');
+    if (bDown && layer.below) bDown.onclick = () => openLayer(layer.below.id);
+    const bUp = root.querySelector('#bridge-up');
+    if (bUp && layer.above) bUp.onclick = () => openLayer(layer.above.id);
+
+    // Mount interactive lab
+    const mount = root.querySelector('#lab-mount');
+    const renderLab = () => {
+      const st = getLabState(layer.id);
+      LABS[layer.id].render(mount, st, (patch) => {
+        store.labStates[layer.id] = { ...st, ...patch };
+        store.practiced[layer.id] = true;
+        saveStore();
+        renderLab();
+      });
+    };
+    renderLab();
+
+    root.querySelector('#lab-reset-btn').onclick = () => {
+      store.labStates[layer.id] = LABS[layer.id].defaultState();
+      saveStore();
+      renderLab();
+      showToast(`已复位 ${layer.code} ${layer.short} 实验现场`);
+    };
+
+    // Wire Feynman drawer
+    const input = root.querySelector('#feynman-input');
+    input.oninput = () => {
+      store.feynmanNotes[layer.id] = input.value;
+      saveStore();
+    };
+    root.querySelector('#toggle-rubric').onclick = () => {
+      root.querySelector('#rubric-box').classList.toggle('open');
+    };
+    root.querySelector('#copy-feynman').onclick = () => {
+      const md = [
+        `# 计算机分层原理 · 费曼复述核验请求 (${layer.code} ${layer.name})`,
+        ``,
+        `## 自测问题`,
+        ...layer.feynmanQuestions.map((q, i) => `${i + 1}. ${q}`),
+        ``,
+        `## 我的复述草稿`,
+        (store.feynmanNotes[layer.id] || "").trim() || "（尚未填写，请对我提问引导我口头复述）",
+        ``,
+        `> 请按「客观、直接、具体指出盲区」的风格帮我核验上述理解，并给出下一步补盲建议。`
+      ].join("\n");
+      navigator.clipboard?.writeText(md).then(
+        () => showToast("已复制费曼复述卡！可直接粘贴给 ChatGPT / Codex 核验"),
+        () => showToast("浏览器禁止剪贴板访问，请手动复制输入框内容")
+      );
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 3: End-to-End 10-Layer Trace Theater
+     ------------------------------------------------------------------------ */
+  function renderTrace() {
+    const root = document.getElementById("view-trace");
+    const cur = DATA.traceSteps[store.traceStep];
+    const layer = getLayer(cur.layerId);
+
+    root.innerHTML = `
+      <div class="trace-header-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <div class="hero-kicker" style="margin-bottom:6px">⚡ 一次点击穿越 10 层世界</div>
+            <h2 style="font-size:22px;font-weight:750;letter-spacing:-0.02em">当你在 AI 助手里输入「查一下患者 P042 的术前影像记录」并按下回车…</h2>
+            <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">追踪同一条指令如何从顶层自然语言一路降维到纳米级晶体管开关，再逐层回传结果点亮屏幕。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-ghost" id="tr-prev">← 上一跳</button>
+            <button class="btn btn-sm btn-primary" id="tr-play">${traceTimer ? '⏸ 暂停演示' : '▶ 自动穿越 10 层'}</button>
+            <button class="btn btn-sm btn-ghost" id="tr-next">下一跳 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="trace-timeline">
+        <div class="trace-steps-list">
+          ${DATA.traceSteps.map((s, idx) => {
+            const l = getLayer(s.layerId);
+            return `
+              <button class="trace-step-btn ${idx === store.traceStep ? 'active' : ''}" data-ts="${idx}" style="--step-color:${l.color}">
+                <span class="rail-dot" style="--layer-color:${l.color}">${l.code}</span>
+                <div style="min-width:0">
+                  <div style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.step}. ${s.title}</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${l.short} · ${s.actor}</div>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="trace-stage">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+            <span class="pill pill-accent" style="--layer-color:${layer.color}">HOP ${cur.step} / 10 · ${layer.code} ${layer.name}</span>
+            <button class="btn btn-sm btn-ghost" id="tr-jump-lab">🔬 进入 ${layer.code} 实验室亲手玩 →</button>
+          </div>
+          <h3 style="font-size:21px;font-weight:750;margin-bottom:8px">${cur.title}</h3>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.72;margin-bottom:16px">${cur.summary}</p>
+
+          <div class="lab-box-title"><span>这一层眼中看到的数据形态（Live Payload）</span><span class="mono">${cur.actor}</span></div>
+          <pre class="code-block" style="margin:0 0 16px;color:var(--text-primary);white-space:pre-wrap">${cur.payload}</pre>
+
+          <div class="notice-bar" style="border-left-color:${layer.color}">
+            <strong>关键洞察：</strong>${cur.highlight}
+          </div>
+
+          <div style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px" class="mono">
+              <span>L10 自然语言意图</span>
+              <span>穿越进度 ${cur.step * 10}%</span>
+              <span>L01 硅片电压脉冲</span>
+            </div>
+            <div class="bar-meter"><div class="bar-meter-fill" style="width:${cur.step * 10}%;background:${layer.color}"></div></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-ts]').forEach(btn => {
+      btn.onclick = () => {
+        store.traceStep = Number(btn.dataset.ts);
+        saveStore();
+        applyThemeAndAccent();
+        renderTrace();
+      };
+    });
+    root.querySelector('#tr-prev').onclick = () => {
+      store.traceStep = (store.traceStep + 9) % 10;
+      saveStore(); applyThemeAndAccent(); renderTrace();
+    };
+    root.querySelector('#tr-next').onclick = () => {
+      store.traceStep = (store.traceStep + 1) % 10;
+      saveStore(); applyThemeAndAccent(); renderTrace();
+    };
+    root.querySelector('#tr-play').onclick = () => {
+      if (traceTimer) {
+        clearInterval(traceTimer); traceTimer = null; renderTrace();
+      } else {
+        traceTimer = setInterval(() => {
+          store.traceStep = (store.traceStep + 1) % 10;
+          saveStore(); applyThemeAndAccent(); renderTrace();
+        }, 2600);
+        renderTrace();
+      }
+    };
+    root.querySelector('#tr-jump-lab').onclick = () => openLayer(cur.layerId);
+  }
+
+  /* ------------------------------------------------------------------------
+     Command Palette (Ctrl+K / Cmd+K)
+     ------------------------------------------------------------------------ */
+  function getCmdItems(query) {
+    const q = (query || "").trim().toLowerCase();
+    const items = [
+      { label: "🗺️ 返回全景架构塔 (Atlas Overview)", tag: "VIEW", run: () => setView("overview") },
+      { label: "⚡ 打开 10 层全栈穿越剧场 (End-to-End Trace)", tag: "TRACE", run: () => setView("trace") },
+      { label: "🌓 切换深色 / 浅色工作台主题", tag: "THEME", run: toggleTheme },
+      ...DATA.layers.map(l => ({
+        label: `${l.code} ${l.name} — ${l.labTitle}`,
+        tag: l.short,
+        search: `${l.code} ${l.name} ${l.en} ${l.labTitle} ${l.summary} ${l.horizon.title}`.toLowerCase(),
+        run: () => openLayer(l.id)
+      }))
+    ];
+    if (!q) return items;
+    return items.filter(it => (it.search || it.label.toLowerCase()).includes(q));
+  }
+
+  function openCmd() {
+    const bd = document.getElementById("cmd-backdrop");
+    const inp = document.getElementById("cmd-input");
+    bd.classList.add("open");
+    inp.value = "";
+    cmdSelected = 0;
+    renderCmdList("");
+    setTimeout(() => inp.focus(), 20);
+  }
+
+  function closeCmd() {
+    document.getElementById("cmd-backdrop").classList.remove("open");
+  }
+
+  function renderCmdList(query) {
+    const list = document.getElementById("cmd-results");
+    const items = getCmdItems(query);
+    cmdSelected = Math.min(cmdSelected, Math.max(0, items.length - 1));
+    list.innerHTML = items.length
+      ? items.map((it, idx) => `
+          <button class="cmd-item ${idx === cmdSelected ? 'selected' : ''}" data-ci="${idx}">
+            <span>${it.label}</span>
+            <span class="kbd">${it.tag}</span>
+          </button>
+        `).join("")
+      : `<div style="padding:18px;text-align:center;color:var(--text-muted)">没有匹配项，试试搜「数据库」「PATH」「量化」「加法器」</div>`;
+
+    list.querySelectorAll('[data-ci]').forEach(btn => {
+      btn.onclick = () => {
+        items[Number(btn.dataset.ci)].run();
+        closeCmd();
+      };
+    });
+  }
+
+  function toggleTheme() {
+    store.theme = store.theme === "dark" ? "light" : "dark";
+    saveStore();
+    applyThemeAndAccent();
+  }
+
+  /* ------------------------------------------------------------------------
+     Master Render & Global Event Binding
+     ------------------------------------------------------------------------ */
+  function renderAll() {
+    applyThemeAndAccent();
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.view === store.view);
+    });
+    document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById(`view-${store.view}`).classList.add("active");
+
+    if (store.view === "overview") renderOverview();
+    else if (store.view === "studio") renderStudio();
+    else renderTrace();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("brand-home").onclick = () => setView("overview");
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => setView(btn.dataset.view);
+    });
+    document.getElementById("theme-toggle").onclick = toggleTheme;
+    document.getElementById("cmd-open").onclick = openCmd;
+    document.getElementById("cmd-backdrop").onclick = (e) => {
+      if (e.target.id === "cmd-backdrop") closeCmd();
+    };
+    const cmdInput = document.getElementById("cmd-input");
+    cmdInput.oninput = () => { cmdSelected = 0; renderCmdList(cmdInput.value); };
+    cmdInput.onkeydown = (e) => {
+      const items = getCmdItems(cmdInput.value);
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdSelected = (cmdSelected + 1) % Math.max(1, items.length); renderCmdList(cmdInput.value); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdSelected = (cmdSelected - 1 + items.length) % Math.max(1, items.length); renderCmdList(cmdInput.value); }
+      else if (e.key === "Enter" && items[cmdSelected]) { e.preventDefault(); items[cmdSelected].run(); closeCmd(); }
+      else if (e.key === "Escape") closeCmd();
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === "Escape") {
+        closeCmd();
+      } else if (store.view === "studio" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        if (e.key === "[" && store.activeLayer > 1) openLayer(store.activeLayer - 1);
+        if (e.key === "]" && store.activeLayer < 10) openLayer(store.activeLayer + 1);
+      }
+    });
+
+    renderAll();
+  });
+})();
+
+  </script>
+</body>
+</html>
